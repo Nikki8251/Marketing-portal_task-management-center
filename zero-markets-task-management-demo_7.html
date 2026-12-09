@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO Markets · Marketing Portal · Task Management Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#FAFAFA}
+.hd{font-family:'Plus Jakarta Sans',Pretendard,'Noto Sans SC',sans-serif;letter-spacing:-0.01em}
+.mono{font-variant-numeric:tabular-nums}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+.mn{display:flex;align-items:center;gap:12px;height:44px;padding:0 20px 0 24px;font-size:14px;font-weight:500;color:#C5CDD6;border:0;background:none;width:100%;text-align:left}
+.sub{display:block;width:calc(100% - 24px);height:40px;padding:0 0 0 36px;font-size:14px;font-weight:500;border:0;text-align:left;border-radius:12px;margin:2px 12px}
+.f2{display:flex;flex-direction:column;gap:6px;color:#2C393E;font-size:13px}
+.ipt{height:40px;border:1px solid #CDD2D5;border-radius:12px;padding:0 12px;font-size:14px;color:#2C393E;background:#fff}
+.th{padding:12px 10px;font-weight:500;color:#2C393E;background:#FAFAFA;border-bottom:1px solid #E8EBED;text-align:left;font-size:13px;white-space:nowrap}
+.td{padding:0 10px;height:46px;white-space:nowrap;border-bottom:1px solid #E8EBED;font-size:13px;position:relative}
+.tag{display:inline-block;padding:1px 10px;border-radius:999px;font-weight:600;font-size:12px;line-height:20px;border:1px solid;white-space:nowrap}
+.k{padding:10px 12px;background:#FAFAFA;color:#3A464D;font-size:13px;border:1px solid #E8EBED;width:110px}
+.v{padding:10px 12px;font-size:13px;border:1px solid #E8EBED}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+</head>
+<body>
+<div id="app"></div>
+<script type="text/x-template" id="tpl">
+
+<div style="font-family: 'Plus Jakarta Sans', Pretendard, 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif; color: #2C393E; background: #F6F7F8; min-height: 1120px; display: flex; flex-wrap: wrap; position: relative">
+
+  <nav aria-label="Main menu" style="flex: 1 1 250px; max-width: 270px; background: #0B1118; padding-top: 24px">
+    <div style="padding: 6px 24px 28px"><div style="width: 150px"><svg width="150" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 386 88" fill="none" role="img" aria-label="ZERO Markets"><path d="M289.628 59.9971H312.12V65.3321H295.628V70.9121H312.128V76.2471H295.628V82.0091H312.128V87.3441H289.628V59.9971Z" fill="#FFFFFF"/><path d="M21.8838 87.5253H109.378V0.03125H21.8838V87.5253ZM91.9008 70.0052H39.3938V64.1582L61.3418 34.9972H39.3938V17.5192H91.9008V23.3983L70.0378 52.5312H91.9008V70.0052Z" fill="#FFFFFF"/><path d="M70.0269 52.529H91.9009L131.301 0H109.421L70.0269 52.529Z" fill="#00B955"/><path d="M61.289 35.0293H39.394L0 87.5583H21.884L61.289 35.0293Z" fill="#00B955"/><path d="M138.903 52.5312C135.574 52.5312 132.503 50.6533 132.503 46.8313C132.55 45.931 132.779 45.0497 133.177 44.2408C133.575 43.432 134.133 42.7125 134.818 42.1263L166.679 10.8092H133.205V0.03125H178.819C182.019 0.03125 185.157 1.98425 185.157 5.73125C185.12 6.64137 184.897 7.53429 184.502 8.35476C184.106 9.17522 183.546 9.90578 182.857 10.5013L151.024 41.8473H185.382V52.5173L138.903 52.5312Z" fill="#FFFFFF"/><path d="M195.518 0.03125H243.224V11.3203H195.518V0.03125ZM195.518 20.6312H243.224V31.9243H195.518V20.6312ZM195.518 41.2312H243.224V52.5312H195.518V41.2312Z" fill="#FFFFFF"/><path d="M300.352 52.5312L287.552 38.2442H271.26V28.6442H291.618C297.102 28.6442 300.154 25.4442 300.154 19.8312C300.154 14.2182 296.954 11.2952 291.618 11.2952H264.692V52.5312H253.51V0.03125H291.623C303.894 0.03125 311.181 7.60725 311.181 19.5153C311.181 28.0513 307.137 34.0803 300.564 36.6833L316.292 52.4962L300.352 52.5312Z" fill="#FFFFFF"/><path d="M346.585 52.5285C331.647 52.5285 320.667 40.9835 320.667 25.7575C320.667 10.3075 331.636 0.0644531 346.585 0.0644531H359.56C375.01 0.0644531 385.702 10.5215 385.702 25.7575C385.702 40.9935 374.733 52.5285 359.56 52.5285H346.585ZM359.56 41.2715C361.448 41.3485 363.333 41.0521 365.106 40.3995C366.879 39.7468 368.506 38.7506 369.894 37.4679C371.282 36.1853 372.402 34.6415 373.192 32.9249C373.982 31.2083 374.426 29.3527 374.497 27.4645C374.497 27.0695 374.497 26.6855 374.497 26.2905C374.497 17.5515 368.362 11.2775 359.612 11.2775H346.585C338.134 11.2775 331.935 17.5515 331.935 26.2905C331.935 35.0295 338.059 41.2335 346.585 41.2335L359.56 41.2715Z" fill="#FFFFFF"/><path d="M132.927 60.0713H139.5L146.724 71.6913L153.948 60.0713H160.457V87.5253H154.439V69.6103L146.714 81.3473H146.554L138.887 69.7273V87.5273H132.965L132.927 60.0713Z" fill="#FFFFFF"/><path d="M184.837 59.8691H190.417L202.154 87.5471H195.827L193.32 81.3901H181.743L179.225 87.5251H173.068L184.837 59.8691ZM191.237 76.0451L187.513 67.1361L183.864 76.0451H191.237Z" fill="#FFFFFF"/><path d="M214.19 60.0713H226.749C230.249 60.0713 232.959 61.0533 234.762 62.8563C235.554 63.6937 236.171 64.6811 236.576 65.7605C236.981 66.8399 237.166 67.9894 237.12 69.1413V69.2163C237.212 71.0884 236.684 72.9386 235.62 74.4813C234.555 76.0241 233.013 77.1735 231.23 77.7523L237.941 87.5683H230.835L224.945 78.7763H220.197V87.5253H214.19V60.0713ZM226.365 73.4193C229.299 73.4193 230.996 71.8503 230.996 69.5243V69.4493C230.996 66.8563 229.182 65.5223 226.248 65.5223H220.24V73.4223L226.365 73.4193Z" fill="#FFFFFF"/><path d="M253.51 60.0713H259.56V72.0853L270.742 60.0713H278.042L266.826 71.7233L278.56 87.5463H271.294L262.76 75.8093L259.56 79.1093V87.5283H253.51V60.0713Z" fill="#FFFFFF"/><path d="M332.073 65.6413H323.708V60.0713H346.499V65.6413H338.134V87.5253H332.095L332.073 65.6413Z" fill="#FFFFFF"/><path d="M373.772 87.5258H358.289V82.1908H373.771C374.151 82.2019 374.528 82.1336 374.88 81.9905C375.232 81.8474 375.55 81.6326 375.814 81.3597C376.078 81.0869 376.282 80.762 376.413 80.4057C376.545 80.0495 376.601 79.6698 376.577 79.2908C376.608 78.911 376.558 78.529 376.429 78.1703C376.3 77.8117 376.095 77.4849 375.83 77.2119C375.564 76.9389 375.242 76.7261 374.887 76.5877C374.532 76.4494 374.152 76.3887 373.771 76.4098H364.744C363.672 76.4291 362.608 76.2307 361.614 75.8268C360.621 75.4228 359.721 74.8216 358.967 74.0596C358.213 73.2976 357.621 72.3906 357.227 71.3933C356.834 70.3961 356.647 69.3295 356.677 68.2578C356.66 67.1884 356.856 66.1262 357.255 65.1337C357.654 64.1412 358.247 63.2383 358.999 62.478C359.751 61.7177 360.648 61.1152 361.636 60.706C362.624 60.2968 363.684 60.089 364.754 60.0948H380.044V65.4298H364.754C364.389 65.4187 364.026 65.4838 363.688 65.621C363.349 65.7582 363.043 65.9644 362.789 66.2265C362.535 66.4885 362.339 66.8007 362.212 67.1431C362.085 67.4855 362.032 67.8505 362.054 68.2149C362.023 68.5797 362.071 68.9469 362.194 69.2918C362.317 69.6366 362.512 69.9511 362.767 70.214C363.022 70.4769 363.33 70.6821 363.671 70.8158C364.012 70.9494 364.377 71.0085 364.743 70.9888H373.77C374.856 70.9697 375.935 71.1708 376.942 71.58C377.948 71.9892 378.862 72.5981 379.626 73.3699C380.391 74.1417 380.992 75.0605 381.392 76.0707C381.792 77.0809 381.983 78.1617 381.954 79.2478C381.973 80.3322 381.774 81.4093 381.371 82.416C380.967 83.4226 380.367 84.3385 379.604 85.1099C378.842 85.8812 377.933 86.4924 376.931 86.9076C375.929 87.3229 374.855 87.5337 373.77 87.5278L373.772 87.5258Z" fill="#FFFFFF"/></svg></div><div style="font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #8A99A8; margin-top: 10px">Marketing Portal</div></div>
+    <div class="mn">My Tasks</div>
+    <div class="mn">Influencer Management</div>
+    <div class="mn">Campaign Management</div>
+    <div class="mn">Payment Management</div>
+    <div class="mn">Tracking Link</div>
+    <div class="mn" style="color: #FAFAFA; font-weight: 700">Task Management</div>
+    <div style="padding: 2px 0 10px">
+      <template data-for list="{{navItems}}" as="m" hint-placeholder-count="4">
+        <button class="sub" onClick="{{m.go}}" style="background: {{m.bg}}; color: {{m.fg}}">{{m.label}} <span style="font-size: 10px; color: #2C393E; background: #00B955; border-radius: 8px; padding: 1px 6px; margin-left: 6px; display: {{m.newDisp}}">NEW</span></button>
+      </template>
+    </div>
+    <div class="mn">Reporting</div>
+    <div class="mn">Budget Management</div>
+    <div class="mn">Ads Library</div>
+    <div class="mn">System Management</div>
+  </nav>
+
+  <div style="flex: 999 1 760px; min-width: 0">
+    <header style="position: relative; z-index: 30; height: 64px; background: #fff; display: flex; align-items: center; padding: 0 28px; gap: 24px; border-bottom: 1px solid #E8EBED">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C393E" stroke-width="1.8"><path d="M4 6h16M10 12h10M4 18h16M4 10l3 2-3 2"></path></svg>
+      <div style="margin-left: auto; position: relative; flex: 0 0 auto">
+        <button onClick="{{wc.toggle}}" aria-label="World clock" aria-expanded="{{wc.openStr}}" title="{{wc.title}}" style="position: relative; z-index: 42; display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 10px 0 14px; border: 1px solid {{wc.pillBd}}; border-radius: 999px; background: {{wc.pillBg}}; cursor: pointer; white-space: nowrap">
+          <span style="position: relative; display: block; width: 132px; height: 10px; border-radius: 999px; background: {{wc.miniGrad}}; box-shadow: inset 0 0 0 1px rgba(44,57,62,0.10)">
+            <span style="position: absolute; top: -4px; left: {{wc.miniSun}}; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #FFD24A; box-shadow: 0 0 6px 2px rgba(255,210,74,0.65)"></span>
+            <template data-for list="{{wc.pins}}" as="c" hint-placeholder-count="4"><span style="position: absolute; top: 1.5px; left: {{c.left}}; width: 7px; height: 7px; margin-left: -4.5px; border-radius: 50%; background: {{c.dot}}; border: 1px solid {{c.ring}}"></span></template>
+          </span>
+          <template data-for list="{{wc.pins}}" as="c" hint-placeholder-count="4">
+            <span style="display: inline-flex; align-items: baseline; gap: 5px; padding: 3px 8px; border-radius: 8px; background: {{c.chipBg}}"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.06em; color: {{c.lab}}">{{c.code}}</span><span style="font-size: 14px; font-weight: 700; color: #2C393E; font-variant-numeric: tabular-nums">{{c.time}}</span></span>
+          </template>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#728089" stroke-width="2"><path d="{{wc.chev}}"></path></svg>
+        </button>
+        <template data-if value="{{wc.open}}" hint-placeholder-val="{{ false }}">
+          <div onClick="{{wc.close}}" style="position: fixed; inset: 0; z-index: 40"></div>
+          <div role="dialog" aria-label="World clock" style="position: absolute; top: 52px; right: 0; z-index: 41; width: 820px; background: #0B1118; color: #fff; border-radius: 24px; padding: 24px 26px 22px; box-shadow: 0 24px 60px rgba(11,17,24,0.35); box-sizing: border-box; font-size: 13px">
+            <div style="display: flex; align-items: center; gap: 16px">
+              <span class="hd" style="font-size: 18px; font-weight: 700">World Clock</span>
+              <template data-if value="{{wc.planning}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(64,143,255,0.16); color: #9CC3FF; font-weight: 600">Planning · {{wc.shiftLabel}}</span></template>
+              <span style="margin-left: auto; display: inline-flex; align-items: center; gap: 6px; color: #A3ADB3; font-size: 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FFD24A"></span>Sun (midday)</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px; color: #A3ADB3; font-size: 12px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #00B955"></span>Your time</span>
+              <span style="color: #A3ADB3; font-size: 12px; font-variant-numeric: tabular-nums">UTC {{wc.utc}}</span>
+              <button onClick="{{wc.close}}" aria-label="Close" style="border: 0; background: #1A222B; color: #CDD2D5; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; cursor: pointer">×</button>
+            </div>
+
+            <div style="position: relative; height: 40px; margin-top: 18px">
+              <template data-for list="{{wc.cities}}" as="c" hint-placeholder-count="7"><button onClick="{{c.pick}}" style="position: absolute; top: {{c.lblTop}}; left: {{c.left}}; transform: translateX(-50%); border: 1px solid {{c.lblBd}}; background: {{c.lblBg}}; color: {{c.lblFg}}; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 6px; cursor: pointer; white-space: nowrap">{{c.code}}</button></template>
+            </div>
+            <div style="position: relative; height: 92px; border-radius: 16px; background: {{wc.bigBg}}; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06)">
+              <div style="position: absolute; left: 0; right: 0; top: 50%; border-top: 1px dashed rgba(255,255,255,0.45)"></div>
+              <span style="position: absolute; left: 12px; top: 10px; font-size: 10px; letter-spacing: 0.12em; color: rgba(255,255,255,0.7)">EQUATOR</span>
+              <span style="position: absolute; top: 12px; left: {{wc.sun}}; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; background: #FFD24A; box-shadow: 0 0 18px 6px rgba(255,210,74,0.55)"></span>
+              <span style="position: absolute; top: 12px; left: {{wc.moon}}; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #F6F7F8, #A3ADB3)"></span>
+              <template data-for list="{{wc.cities}}" as="c" hint-placeholder-count="7">
+                <span style="position: absolute; top: -12px; bottom: 50%; left: {{c.left}}; width: 0; border-left: 1px solid {{c.line}}"></span>
+                <button onClick="{{c.pick}}" aria-label="{{c.name}}" style="position: absolute; top: 50%; left: {{c.left}}; width: {{c.size}}; height: {{c.size}}; transform: translate(-50%, -50%); border-radius: 50%; background: {{c.dot}}; border: 2px solid {{c.ring}}; box-shadow: {{c.glow}}; padding: 0; cursor: pointer"></button>
+              </template>
+            </div>
+            <div style="position: relative; height: 34px; margin-top: 8px">
+              <template data-for list="{{wc.ticks}}" as="t" hint-placeholder-count="13"><span style="position: absolute; left: {{t.left}}; transform: translateX(-50%); text-align: center; line-height: 1.35"><span style="display: block; font-size: 10.5px; color: #728089">{{t.off}}</span><span style="display: block; font-size: 12px; font-weight: 700; color: {{t.fg}}; font-variant-numeric: tabular-nums">{{t.hr}}</span></span></template>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px">
+              <template data-for list="{{wc.cities}}" as="c" hint-placeholder-count="7">
+                <div onClick="{{c.pick}}" style="position: relative; background: {{c.cardBg}}; border: 1px solid {{c.cardBd}}; border-radius: 16px; padding: 12px 14px; cursor: pointer">
+                  <div style="display: flex; align-items: center; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #CDD2D5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</span><button onClick="{{c.pin}}" title="{{c.pinTitle}}" aria-label="{{c.pinTitle}}" style="margin-left: auto; border: 0; background: none; padding: 0; font-size: 14px; color: {{c.pinFg}}; cursor: pointer">{{c.pinIcon}}</button></div>
+                  <div style="font-size: 26px; font-weight: 800; letter-spacing: -0.5px; margin-top: 4px; font-variant-numeric: tabular-nums">{{c.time}}</div>
+                  <div style="font-size: 11px; color: #A3ADB3; margin-top: 2px">{{c.date}} · {{c.gmt}}</div>
+                  <div style="display: flex; align-items: center; gap: 6px; margin-top: 8px"><span style="white-space: nowrap; font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: {{c.stBg}}; color: {{c.stFg}}">{{c.status}}</span><span style="font-size: 11px; color: #728089; white-space: nowrap">{{c.diff}}</span></div>
+                </div>
+              </template>
+            </div>
+
+            <div style="margin-top: 16px; background: #121921; border-radius: 16px; padding: 14px 16px">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span style="font-weight: 700">Meeting planner</span>
+                <span style="font-size: 12px; color: #A3ADB3">Office hours 09–18 overlap for pinned cities · click an hour to plan</span>
+                <span style="margin-left: auto; display: inline-flex; gap: 6px">
+                  <button onClick="{{wc.minus}}" style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A464D; background: #1A222B; color: #fff; cursor: pointer">−1h</button>
+                  <button onClick="{{wc.plus}}" style="height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid #3A464D; background: #1A222B; color: #fff; cursor: pointer">+1h</button>
+                  <button onClick="{{wc.reset}}" style="height: 28px; padding: 0 12px; border-radius: 8px; border: 1px solid {{wc.nowBd}}; background: {{wc.nowBg}}; color: {{wc.nowFg}}; font-weight: 600; cursor: pointer">Now</button>
+                </span>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin-top: 12px">
+                <template data-for list="{{wc.hours}}" as="h" hint-placeholder-count="24"><button onClick="{{h.go}}" title="{{h.title}}" style="height: 30px; border-radius: 6px; border: 1px solid {{h.bd}}; background: {{h.bg}}; padding: 0; cursor: pointer"></button></template>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(24, 1fr); gap: 3px; margin-top: 4px; font-size: 10px; color: #728089; text-align: center; font-variant-numeric: tabular-nums">
+                <template data-for list="{{wc.hours}}" as="h" hint-placeholder-count="24"><span style="color: {{h.lblFg}}">{{h.lbl}}</span></template>
+              </div>
+              <div style="margin-top: 8px; font-size: 12px; color: #CDD2D5">{{wc.best}}</div>
+            </div>
+          </div>
+        </template>
+      </div>
+      <span style="font-size: 14px; color: #3A464D; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">w.nikki@zeromarkets.com</span>
+      <span style="position: relative; display: inline-flex"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3A464D" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0"></path></svg><template data-if value="{{hasBell}}" hint-placeholder-val="{{ true }}"><span style="position: absolute; top: -7px; right: -8px; min-width: 16px; height: 16px; border-radius: 8px; background: #D85050; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center">{{bell}}</span></template></span>
+      <span style="width: 34px; height: 34px; border-radius: 50%; background: #2C393E; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 13px">N</span>
+    </header>
+
+    <main style="margin: 24px; background: #fff; border-radius: 20px; padding: 28px; box-sizing: border-box; border: 1px solid #E8EBED">
+      <template data-if value="{{isHome}}" hint-placeholder-val="{{ false }}">
+        <div style="margin: -28px -28px 0; height: 150px; border-radius: 20px 20px 0 0; background: #0B1118; position: relative; overflow: hidden; display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 28px 22px; box-sizing: border-box">
+          <span class="hd" style="color: #8A99A8; font-size: 14px; font-weight: 600">Make markets make sense.</span>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 20px; margin-top: -40px; position: relative">
+          <div style="width: 92px; height: 92px; border-radius: 20px; background: #0B1118; border: 4px solid #fff; display: flex; align-items: center; justify-content: center; box-sizing: border-box"><svg width="56" height="38" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 88" fill="none" role="img" aria-label="ZERO icon mark"><path d="M21.8838 87.5253H109.378V0.03125H21.8838V87.5253ZM91.9008 70.0052H39.3938V64.1582L61.3418 34.9972H39.3938V17.5192H91.9008V23.3983L70.0378 52.5312H91.9008V70.0052Z" fill="#FFFFFF"/><path d="M70.0269 52.529H91.9009L131.301 0H109.421L70.0269 52.529Z" fill="#00B955"/><path d="M61.289 35.0293H39.394L0 87.5583H21.884L61.289 35.0293Z" fill="#00B955"/></svg></div>
+          <div style="padding-top: 50px"><div class="hd" style="font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.32px">Marketing</div><div style="font-size: 13px; color: #4D5A62">Workspace · {{boardCount}} boards · {{openCount}} open tasks · <span style="color: #B23A3A">{{overdueCount}} overdue</span></div></div>
+          <button onClick="{{newBoardAny}}" style="margin-left: auto; margin-top: 56px; height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; color: #2C393E; font-size: 14px; font-weight: 600">+ New board</button>
+          <button onClick="{{openCreate}}" style="margin-top: 56px; height: 40px; padding: 0 20px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600; font-size: 14px">+ Create Task</button>
+        </div>
+        <div role="tablist" style="display: flex; gap: 26px; border-bottom: 1px solid #E8EBED; margin-top: 22px; font-size: 14px">
+          <template data-for list="{{homeTabs}}" as="ht" hint-placeholder-count="4"><button onClick="{{ht.go}}" style="border: 0; background: none; padding: 10px 0; font-size: 14px; color: {{ht.fg}}; border-bottom: 2px solid {{ht.bd}}">{{ht.label}}</button></template>
+        </div>
+        <template data-if value="{{homeRecents}}" hint-placeholder-val="{{ true }}">
+          <template data-for list="{{recents}}" as="rc" hint-placeholder-count="5">
+            <button onClick="{{rc.go}}" style="display: flex; width: 100%; align-items: center; gap: 14px; padding: 14px 8px; border: 0; border-bottom: 1px solid #E8EBED; background: #fff; text-align: left; font-size: 14px; color: #2C393E">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4D5A62" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M9 4v16"></path></svg>
+              <span style="font-weight: 500; min-width: 200px">{{rc.name}}</span>
+              <span style="color: #4D5A62; font-size: 12px; flex: 1">{{rc.folder}}</span>
+              <span class="tag" style="background: #F6F7F8; border-color: #CDD2D5; color: #2C393E">{{rc.open}} open</span>
+              <span class="tag" style="background: {{rc.odBg}}; border-color: {{rc.odBd}}; color: {{rc.odFg}}">{{rc.od}} overdue</span>
+              <span style="color: #4D5A62; font-size: 12px; width: 110px; text-align: right">{{rc.when}}</span>
+            </button>
+          </template>
+        </template>
+        <template data-if value="{{homeBoards}}" hint-placeholder-val="{{ false }}">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px">
+            <template data-for list="{{folderCards}}" as="fc" hint-placeholder-count="4">
+              <div style="border: 1px solid #E8EBED; border-radius: 20px; padding: 20px">
+                <div class="hd" style="font-weight: 700; font-size: 15px">{{fc.name}}</div>
+                <div style="font-size: 12px; color: #4D5A62; margin: 2px 0 10px">{{fc.meta}}</div>
+                <template data-for list="{{fc.boards}}" as="fb" hint-placeholder-count="3"><button onClick="{{fb.go}}" style="display: flex; width: 100%; justify-content: space-between; border: 0; background: none; padding: 6px 0; font-size: 13px; color: #2C393E; text-align: left"><span>{{fb.name}}</span><span style="color: #4D5A62">{{fb.count}}</span></button></template>
+                <button onClick="{{fc.add}}" style="margin-top: 8px; width: 100%; height: 32px; border: 1px dashed #99FFC8; border-radius: 6px; background: #F2FFF8; color: #007A39; font-size: 13px">+ New board</button>
+              </div>
+            </template>
+            <button onClick="{{newFolder}}" style="min-height: 140px; border: 1px dashed #CDD2D5; border-radius: 10px; background: #FAFAFA; color: #4D5A62; font-size: 14px">+ New folder (market / brand)</button>
+          </div>
+        </template>
+        <template data-if value="{{homeOther}}" hint-placeholder-val="{{ false }}"><div style="padding: 40px; text-align: center; color: #4D5A62; font-size: 13px">Uses the Portal’s existing role permissions (System Management). Shown here for reference only.</div></template>
+      </template>
+      <template data-if value="{{notHome}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; gap: 22px; align-items: flex-start">
+        <aside aria-label="Spaces" style="flex: 0 0 230px; border-right: 1px solid #E8EBED; padding-right: 14px; font-size: 13px">
+          <div style="padding-bottom: 8px"><div class="hd" style="font-weight: 700; font-size: 14px">Spaces</div><div style="font-size: 11px; color: #4D5A62; margin-top: 2px">Business unit › function › board</div></div>
+          <button onClick="{{allBoards}}" style="display: block; width: 100%; text-align: left; border: 0; border-radius: 6px; padding: 7px 8px; font-size: 13px; background: {{allBg}}; color: {{allFg}}; font-weight: 500">All boards · {{totalCount}}</button>
+          <template data-for list="{{tree}}" as="f" hint-placeholder-count="5">
+            <div>
+              <div style="display: flex; align-items: center"><button onClick="{{f.toggle}}" style="display: flex; align-items: center; gap: 6px; flex: 1; border: 0; background: none; padding: 7px 4px; font-size: 13px; font-weight: 600; color: #2C393E; text-align: left"><span style="width: 12px; color: #4D5A62">{{f.arrow}}</span>{{f.name}}</button><button onClick="{{f.add}}" aria-label="New board in folder" title="New board" style="width: 24px; height: 24px; border: 0; border-radius: 4px; background: none; color: #4D5A62; font-size: 16px">+</button></div>
+              <template data-if value="{{f.open}}" hint-placeholder-val="{{ true }}">
+                <div style="margin: 0 0 6px 10px; padding-left: 8px; border-left: 1px solid #E8EBED">
+                <template data-for list="{{f.sections}}" as="g" hint-placeholder-count="3">
+                  <div style="font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #728089; font-weight: 600; padding: 8px 8px 3px">{{g.label}}</div>
+                  <template data-for list="{{g.boards}}" as="b" hint-placeholder-count="2">
+                    <button onClick="{{b.go}}" style="display: flex; width: 100%; justify-content: space-between; align-items: center; border: 0; border-radius: 6px; padding: 5px 8px; font-size: 13px; text-align: left; background: {{b.bg}}; color: {{b.fg}}; font-weight: {{b.fw}}"><span style="min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.name}}</span><span style="color: #4D5A62; font-size: 11px; margin-left: 6px">{{b.count}}</span></button>
+                  </template>
+                </template>
+                </div>
+              </template>
+            </div>
+          </template>
+        </aside>
+        <div style="flex: 1; min-width: 0">
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: #4D5A62">{{crumbFolder}}<span style="color: #A3ADB3">/</span><span class="hd" style="font-size: 18px; font-weight: 700; color: #2C393E">{{crumbBoard}}</span><template data-if value="{{hasBoard}}" hint-placeholder-val="{{ false }}"><button onClick="{{allBoards}}" style="border: 1px solid #CDD2D5; background: #fff; border-radius: 12px; padding: 1px 10px; font-size: 12px; color: #4D5A62">× clear</button></template></div>
+        <template data-if value="{{isTasks}}" hint-placeholder-val="{{ true }}">
+          <div role="tablist" aria-label="Views" style="display: flex; gap: 24px; border-bottom: 1px solid #E8EBED; margin-bottom: 18px">
+            <template data-for list="{{viewTabs}}" as="vt" hint-placeholder-count="3"><button role="tab" onClick="{{vt.go}}" style="border: 0; background: none; padding: 10px 0; font-size: 14px; font-weight: {{vt.fw}}; color: {{vt.fg}}; border-bottom: 2px solid {{vt.bd}}; margin-bottom: -1px">{{vt.label}}</button></template>
+          </div>
+        </template>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; font-size: 14px">
+        <label style="display: flex; align-items: center; gap: 10px">Task Name: <input class="ipt" placeholder="Please enter Task Name" style="width: 170px"></label>
+        <label style="display: flex; align-items: center; gap: 10px">Related Name: <input class="ipt" placeholder="Please enter Related Name" style="width: 170px"></label>
+        <label style="display: flex; align-items: center; gap: 10px">Assignee: <input class="ipt" placeholder="Please enter Assignee" style="width: 150px"></label>
+      </div>
+      <div style="display: flex; gap: 10px; align-items: center; margin-top: 16px">
+        <button style="height: 40px; padding: 0 18px; border: 1px solid #2C393E; border-radius: 12px; background: #2C393E; color: #fff; font-weight: 600; font-size: 14px">Search</button>
+        <button style="height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; font-size: 14px; font-weight: 600; color: #2C393E">Reset</button>
+        <span style="color: #007A39; font-size: 13px">∨expand</span>
+        <button onClick="{{openCreate}}" style="margin-left: auto; height: 40px; padding: 0 20px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600; font-size: 14px">+ Create Task</button>
+      </div>
+
+      <template data-if value="{{isBoard}}" hint-placeholder-val="{{ true }}">
+        <div style="overflow-x: auto; margin-top: 26px">
+          <div style="display: grid; grid-template-columns: repeat(5, minmax(200px, 1fr)); gap: 12px; min-width: 1040px">
+            <template data-for list="{{cols}}" as="c" hint-placeholder-count="6">
+              <div onDragOver="{{c.over}}" onDrop="{{c.drop}}" style="background: {{c.bg}}; border-radius: 16px; padding: 16px 12px; min-height: 700px">
+                <div style="display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 2px solid #E8E8E8; margin-bottom: 14px">
+                  <span style="width: 10px; height: 10px; border-radius: 50%; background: {{c.dot}}"></span><span class="hd" style="font-weight: 600; font-size: 16px">{{c.name}}</span>
+                  <span style="margin-left: auto; min-width: 22px; height: 22px; border-radius: 11px; background: #fff; font-size: 12px; color: #4D5A62; display: inline-flex; align-items: center; justify-content: center">{{c.count}}</span>
+                </div>
+                <template data-if value="{{c.hasHint}}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #4D5A62; margin: -6px 0 10px">{{c.hint}}</div></template>
+                <template data-for list="{{c.cards}}" as="k" hint-placeholder-count="2">
+                  <button class="card" draggable="true" onDragStart="{{k.drag}}" onClick="{{k.open}}" style="display: block; width: 100%; text-align: left; border: 1px solid #E8EBED; color: #2C393E; background: #fff; border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; cursor: grab">
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="tag" style="background: #F2FFF8; border-color: #99FFC8; color: #007A39; font-size: 11px">{{k.type}}</span><span class="tag" style="background: {{k.prBg}}; border-color: {{k.prBd}}; color: {{k.prFg}}">{{k.pri}}</span></div>
+                    <div style="font-weight: 600; font-size: 13px; line-height: 1.4; margin-top: 8px; overflow-wrap: anywhere">{{k.name}}</div>
+                    <template data-if value="{{k.showDesc}}" hint-placeholder-val="{{ true }}"><div style="font-size: 12px; color: #4D5A62; margin-top: 8px; line-height: 1.5; max-height: 36px; overflow: hidden">{{k.desc}}</div></template>
+                    <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px"><template data-for list="{{k.appr}}" as="a" hint-placeholder-count="1"><span class="tag" style="background: {{a.bg}}; border-color: {{a.bd}}; color: {{a.fg}}">{{a.t}}</span></template></div>
+                    <div style="display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 12px"><span style="flex: 1; min-width: 0; color: #3A464D; white-space: nowrap; overflow: hidden; text-overflow: ellipsis"><template data-if value="{{k.hasKey}}" hint-placeholder-val="{{ false }}"><b style="font-weight: 700; color: #2C393E">{{k.key}}</b></template>{{k.footer}}</span><span style="width: 24px; height: 24px; border-radius: 50%; background: #CDD2D5; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center">{{k.ini}}</span><span style="color: #4D5A62">{{k.owner}}</span></div>
+                  </button>
+                </template>
+                <div style="border: 1px dashed #CDD2D5; border-radius: 8px; height: 60px; display: flex; align-items: center; justify-content: center; color: #A3ADB3; font-size: 13px">Drop tasks here</div>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <template data-if value="{{isList}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 26px; font-size: 13px; color: #3A464D">Grouped by <span class="tag" style="background: #F2FFF8; border-color: #99FFC8; color: #007A39">{{groupByLabel}}</span><span>Click a status to change it · click a task to open details</span></div>
+        <template data-for list="{{groups}}" as="g" hint-placeholder-count="2">
+          <section style="margin-top: 18px">
+            <button onClick="{{g.toggle}}" style="border: 0; background: none; padding: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; font-family: 'Plus Jakarta Sans', sans-serif; color: {{g.color}}">{{g.arrow}} {{g.name}} <span style="font-size: 13px; font-weight: 400; color: #4D5A62">{{g.count}}</span></button>
+            <template data-if value="{{g.open}}" hint-placeholder-val="{{ true }}">
+              <table style="width: 100%; border-collapse: collapse; border-left: 4px solid {{g.color}}">
+                <thead><tr><th class="th">Task Name</th><th class="th">Board / Related</th><th class="th">Owner</th><th class="th">Approver</th><th class="th">Task Status</th><th class="th">Priority</th><th class="th">Due Date</th><th class="th">Post Date</th></tr></thead>
+                <tbody>
+                  <template data-for list="{{g.rows}}" as="r" hint-placeholder-count="5">
+                    <tr style="background: {{r.rowBg}}">
+                      <td class="td" style="white-space: normal; min-width: 260px; padding-top: 8px; padding-bottom: 8px"><button onClick="{{r.open}}" style="border: 0; background: none; padding: 0; color: #007A39; font-size: 13px; text-align: left; overflow-wrap: anywhere"><b style="color: #2C393E; margin-right: 6px; font-weight: 700">{{r.key}}</b>{{r.name}}</button><div style="margin-top: 4px; display: flex; gap: 8px; align-items: center"><span class="tag" style="background: #FAFAFA; border-color: #CDD2D5; color: #3A464D; font-size: 11px; line-height: 18px">{{r.type}}</span><button onClick="{{r.open}}" style="border: 0; background: none; padding: 0; color: #4D5A62; font-size: 12px">{{r.cm}}</button></div></td>
+                      <td class="td" style="color: #3A464D; white-space: normal; min-width: 150px">{{r.related}}</td>
+                      <td class="td">{{r.owner}}</td>
+                      <td class="td" style="color: #3A464D; white-space: normal; min-width: 110px">{{r.approver}}</td>
+                      <td class="td"><button onClick="{{r.sMenu}}" class="tag" style="cursor: pointer; background: {{r.sBg}}; border-color: {{r.sBd}}; color: {{r.sFg}}">{{r.status}} ▾</button>
+                        <template data-if value="{{r.sOpen}}" hint-placeholder-val="{{ false }}">
+                          <div style="position: absolute; top: 40px; left: 6px; z-index: 6; width: 170px; background: #fff; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.12); padding: 4px">
+                            <template data-for list="{{r.labels}}" as="l" hint-placeholder-count="6"><button onClick="{{l.pick}}" style="display: flex; align-items: center; gap: 8px; width: 100%; height: 34px; border: 0; background: none; border-radius: 4px; font-size: 13px; text-align: left; padding: 0 10px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{l.dot}}"></span>{{l.name}}</button></template>
+                          </div>
+                        </template>
+                      </td>
+                      <td class="td"><span class="tag" style="background: {{r.prBg}}; border-color: {{r.prBd}}; color: {{r.prFg}}">{{r.pri}}</span></td>
+                      <td class="td mono" style="color: {{r.dueFg}}; font-size: 12px">{{r.due}}</td>
+                      <td class="td mono" style="font-size: 12px">{{r.post}}</td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+              <div style="display: flex; align-items: center; gap: 12px; padding: 8px 0 0 4px; font-size: 12px; color: #4D5A62"><div style="display: flex; width: 240px; height: 8px; border-radius: 4px; overflow: hidden; background: #E8EBED"><template data-for list="{{g.bar}}" as="b" hint-placeholder-count="3"><div style="width: {{b.w}}; background: {{b.c}}"></div></template></div>{{g.summary}}</div>
+            </template>
+          </section>
+        </template>
+      </template>
+
+      <template data-if value="{{isCal}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px">
+          <button onClick="{{calPrev}}" aria-label="Previous month" style="width: 34px; height: 34px; border: 1px solid #CDD2D5; border-radius: 6px; background: #fff">‹</button>
+          <span class="hd" style="font-size: 18px; font-weight: 600; min-width: 150px; text-align: center">{{calTitle}}</span>
+          <button onClick="{{calNext}}" aria-label="Next month" style="width: 34px; height: 34px; border: 1px solid #CDD2D5; border-radius: 6px; background: #fff">›</button>
+          <span style="margin-left: 18px; font-size: 13px; color: #3A464D">Date field</span>
+          <div role="radiogroup" style="display: flex; border: 1px solid #CDD2D5; border-radius: 6px; overflow: hidden">
+            <button onClick="{{calPost}}" style="height: 32px; padding: 0 14px; border: 0; font-size: 13px; background: {{calPostBg}}; color: {{calPostFg}}">Post Date</button>
+            <button onClick="{{calDue}}" style="height: 32px; padding: 0 14px; border: 0; border-left: 1px solid #CDD2D5; font-size: 13px; background: {{calDueBg}}; color: {{calDueFg}}">Due Date</button>
+          </div>
+          <span style="margin-left: auto; font-size: 12px; color: #4D5A62">Drag a task to another day to reschedule · click to open</span>
+        </div>
+        <div style="margin-top: 14px; border: 1px solid #E8EBED; border-radius: 8px; overflow: hidden">
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); background: #FAFAFA; font-size: 13px; color: #3A464D">
+            <template data-for list="{{dows}}" as="w" hint-placeholder-count="7"><div style="padding: 10px 12px; border-bottom: 1px solid #E8EBED">{{w}}</div></template>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))">
+            <template data-for list="{{days}}" as="dy" hint-placeholder-count="35">
+              <div onDragOver="{{dy.over}}" onDrop="{{dy.drop}}" style="min-height: 118px; padding: 6px 8px; border-right: 1px solid #E8EBED; border-bottom: 1px solid #E8EBED; background: {{dy.bg}}; box-sizing: border-box">
+                <div style="font-size: 12px; color: {{dy.fg}}; font-weight: {{dy.fw}}">{{dy.label}}</div>
+                <template data-for list="{{dy.chips}}" as="ch" hint-placeholder-count="1">
+                  <button class="chip" draggable="true" onDragStart="{{ch.drag}}" onClick="{{ch.open}}" style="display: block; width: 100%; text-align: left; margin-top: 5px; padding: 4px 6px; border: 1px solid {{ch.bd}}; border-left: 3px solid {{ch.dot}}; border-radius: 4px; background: {{ch.bg}}; color: #2C393E; font-size: 11px; line-height: 1.3; overflow-wrap: anywhere; cursor: grab">{{ch.t}}</button>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </template>
+
+      <template data-if value="{{isReq}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 26px">
+          <div role="tablist" style="display: flex; gap: 22px; border-bottom: 1px solid #E8EBED; flex: 1; font-size: 14px">
+            <button onClick="{{reqTabNew}}" style="border: 0; background: none; padding: 8px 0; font-size: 14px; color: {{reqNewFg}}; border-bottom: 2px solid {{reqNewBd}}">Inbox · {{reqNewCount}}</button>
+            <button onClick="{{reqTabAll}}" style="border: 0; background: none; padding: 8px 0; font-size: 14px; color: {{reqAllFg}}; border-bottom: 2px solid {{reqAllBd}}">All requests</button>
+          </div>
+          <button onClick="{{openReqForm}}" style="height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; color: #2C393E; font-size: 14px; font-weight: 600">+ New request</button>
+        </div>
+        <div style="font-size: 12px; color: #4D5A62; margin-top: 10px">Any team can submit a request (replaces Monday · ALL | Demands). The content lead triages the Inbox; accepted requests become Tasks with the same statuses and approvals.</div>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 12px">
+          <thead><tr><th class="th">Request</th><th class="th">Requester</th><th class="th">Asset type</th><th class="th">Deliverables</th><th class="th">Needed by</th><th class="th">Status</th><th class="th">Action</th></tr></thead>
+          <tbody>
+            <template data-for list="{{reqRows}}" as="rq" hint-placeholder-count="4">
+              <tr>
+                <td class="td" style="white-space: normal; min-width: 240px; padding-top: 8px; padding-bottom: 8px"><div style="font-weight: 500; overflow-wrap: anywhere">{{rq.name}}</div><div style="font-size: 12px; color: #4D5A62; margin-top: 2px">{{rq.meta}}</div></td>
+                <td class="td">{{rq.team}}</td>
+                <td class="td">{{rq.asset}}</td>
+                <td class="td" style="white-space: normal; min-width: 160px; color: #3A464D; font-size: 12px">{{rq.subs}}</td>
+                <td class="td">{{rq.needed}} <span class="tag" style="background: {{rq.ltBg}}; border-color: {{rq.ltBd}}; color: {{rq.ltFg}}; margin-left: 4px">{{rq.lt}}</span></td>
+                <td class="td"><span class="tag" style="background: {{rq.sBg}}; border-color: {{rq.sBd}}; color: {{rq.sFg}}">{{rq.status}}</span></td>
+                <td class="td">
+                  <template data-if value="{{rq.isNew}}" hint-placeholder-val="{{ false }}"><button onClick="{{rq.accept}}" style="height: 30px; padding: 0 12px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600; font-size: 12px">Accept & assign</button> <button onClick="{{rq.decline}}" style="height: 30px; padding: 0 10px; border: 1px solid #CDD2D5; border-radius: 6px; background: #fff; font-size: 12px">Decline</button></template>
+                  <template data-if value="{{rq.hasTask}}" hint-placeholder-val="{{ false }}"><button onClick="{{rq.openTask}}" style="border: 0; background: none; color: #007A39; font-size: 13px; padding: 0">Open task →</button></template>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+        <template data-if value="{{reqEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding: 30px; text-align: center; color: #A3ADB3; font-size: 13px">Inbox is empty</div></template>
+      </template>
+        </div>
+      </div>
+      </template>
+    </main>
+  </div>
+
+  <template data-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}"><button aria-label="Close menu" onClick="{{closeMenu}}" style="position: absolute; inset: 0; z-index: 5; background: transparent; border: 0; cursor: default"></button></template>
+
+  <template data-if value="{{drawer}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 7">
+    <button aria-label="Close drawer" onClick="{{closeDrawer}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: rgba(0,0,0,.25); cursor: default"></button>
+    <aside aria-label="Task details" style="position: fixed; top: 0; right: 0; bottom: 0; width: 680px; max-width: 100%; z-index: 8; background: #fff; display: flex; flex-direction: column; box-shadow: -6px 0 16px rgba(0,0,0,.08)">
+      <div style="display: flex; align-items: center; gap: 10px; padding: 16px 24px; border-bottom: 1px solid #E8EBED">
+        <button onClick="{{closeDrawer}}" aria-label="Close" style="border: 0; background: none; font-size: 20px; color: #3A464D">×</button>
+        <span class="hd" style="font-size: 16px; font-weight: 600">Task Details</span>
+        <span class="tag" style="margin-left: auto; background: {{d.sBg}}; border-color: {{d.sBd}}; color: {{d.sFg}}">{{d.status}}</span>
+      </div>
+      <div style="flex: 1; overflow-y: auto; padding: 18px 24px">
+        <table style="width: 100%; border-collapse: collapse">
+          <tbody>
+            <tr><td class="k">Task Name</td><td class="v" colspan="3">{{d.name}}</td></tr>
+            <tr><td class="k">Type</td><td class="v">{{d.type}}</td><td class="k">Space</td><td class="v">{{d.space}}</td></tr>
+            <tr><td class="k">Related Type</td><td class="v">{{d.relType}}</td><td class="k">Related Name</td><td class="v">{{d.related}}</td></tr>
+            <tr><td class="k">Owner</td><td class="v">{{d.owner}}</td><td class="k">Approver</td><td class="v">{{d.approver}}</td></tr>
+            <tr><td class="k">Due Date</td><td class="v" style="color: {{d.dueFg}}">{{d.due}} · {{d.pri}}</td><td class="k">Post Date</td><td class="v">{{d.post}}</td></tr>
+            <tr><td class="k">Post Link</td><td class="v" colspan="3"><input value="{{d.link}}" onChange="{{d.setLink}}" placeholder="Required before Done" class="ipt" style="width: 100%; box-sizing: border-box; height: 32px"></td></tr>
+            <template data-for list="{{d.extra}}" as="ex" hint-placeholder-count="0"><tr><td class="k">{{ex.k}}</td><td class="v" colspan="3" style="white-space: pre-line">{{ex.v}}</td></tr></template>
+            <tr><td class="k">Description</td><td class="v" colspan="3" style="color: #2C393E; line-height: 1.6"><template data-for list="{{d.descLines}}" as="dl" hint-placeholder-count="2"><div style="font-weight: {{dl.fw}}; font-size: {{dl.fs}}; padding-left: {{dl.pl}}; text-decoration: {{dl.td}}; font-style: {{dl.it}}; color: {{dl.fg}}; min-height: 8px">{{dl.bullet}}{{dl.t}}</div></template></td></tr>
+          </tbody>
+        </table>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center">
+          <span style="font-size: 13px; color: #3A464D">Change status:</span>
+          <template data-for list="{{d.moves}}" as="mv" hint-placeholder-count="3"><button onClick="{{mv.pick}}" style="height: 30px; padding: 0 12px; border-radius: 6px; font-size: 12px; border: 1px solid {{mv.bd}}; background: {{mv.bg}}; color: {{mv.fg}}">{{mv.name}}</button></template>
+        </div>
+
+        <template data-if value="{{d.hasCheck}}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top: 18px; border: 1px solid #F0B4B4; border-radius: 8px; overflow: hidden">
+            <div style="padding: 10px 14px; background: #FDF1F1; font-size: 14px; font-weight: 600; display: flex">Change requests<span style="margin-left: auto; font-weight: 400; font-size: 12px; color: #4D5A62">{{d.checkDone}}</span></div>
+            <template data-for list="{{d.check}}" as="ck" hint-placeholder-count="3">
+              <label style="display: flex; gap: 10px; align-items: flex-start; padding: 9px 14px; border-top: 1px solid #F7DADA; font-size: 13px; color: {{ck.fg}}"><input type="checkbox" checked="{{ck.done}}" onChange="{{ck.toggle}}" style="margin-top: 3px"><span class="tag" style="background: #F6F7F8; border-color: #CDD2D5; color: #2C393E">{{ck.tag}}</span><span style="line-height: 1.5">{{ck.t}}</span></label>
+            </template>
+          </div>
+        </template>
+
+        <div style="font-size: 15px; font-weight: 600; margin: 20px 0 10px">Status Timeline</div>
+        <template data-for list="{{d.timeline}}" as="t" hint-placeholder-count="3">
+          <div style="display: flex; gap: 10px; padding-bottom: 10px; font-size: 13px"><span style="width: 8px; height: 8px; border-radius: 50%; border: 2px solid #007A39; margin-top: 4px; flex: 0 0 auto"></span><div><div>{{t.txt}}</div><div style="font-size: 12px; color: #4D5A62">{{t.t}}</div></div></div>
+        </template>
+
+        <div style="font-size: 15px; font-weight: 600; margin: 14px 0 10px">Comments</div>
+        <template data-for list="{{d.comments}}" as="cm" hint-placeholder-count="2">
+          <div style="padding: 10px 0; border-bottom: 1px solid #E8EBED; font-size: 13px"><b style="font-weight: 600">{{cm.a}}</b> <span style="color: #4D5A62; font-size: 12px; margin-left: 6px">{{cm.t}}</span><div style="margin-top: 6px; line-height: 1.55; white-space: pre-line; color: #2C393E">{{cm.txt}}</div></div>
+        </template>
+        <textarea aria-label="Add comment" placeholder="Add comment — @mention" value="{{draft}}" onChange="{{setDraft}}" style="width: 100%; box-sizing: border-box; height: 70px; margin-top: 12px; border: 1px solid #CDD2D5; border-radius: 6px; padding: 8px 10px; font-size: 13px; resize: vertical"></textarea>
+        <div style="display: flex; align-items: center; gap: 10px; margin-top: 8px">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #3A464D"><input type="checkbox" checked="{{asCheck}}" onChange="{{toggleAsCheck}}"> Turn each line into a change request</label>
+          <button onClick="{{submit}}" style="margin-left: auto; height: 32px; padding: 0 16px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600; font-size: 13px">Submit</button>
+        </div>
+      </div>
+    </aside>
+    </div>
+  </template>
+
+  <template data-if value="{{create}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.35); display: flex; align-items: flex-start; justify-content: center; padding-top: 40px">
+      <div role="dialog" aria-label="Create Task" style="width: 1040px; max-width: 95%; background: #fff; border-radius: 20px; font-size: 13px; display: flex; flex-direction: column; max-height: 88vh">
+        <div style="display: flex; align-items: center; padding: 18px 26px; border-bottom: 1px solid #E8EBED"><span class="hd" style="font-size: 18px; font-weight: 700">Create Task</span><span style="margin-left: 12px; font-size: 12px; color: #4D5A62">{{cfBoardLabel}}</span><button onClick="{{closeCreate}}" aria-label="Close" style="margin-left: auto; border: 0; background: none; font-size: 22px; color: #3A464D">×</button></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 24px; padding: 18px 26px; overflow-y: auto">
+          <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+            <div class="f2"><span><b style="color: #D85050">*</b> Task Type</span>
+              <div role="radiogroup" style="display: flex; flex-wrap: wrap; gap: 8px"><template data-for list="{{cfTypes}}" as="t" hint-placeholder-count="5"><button onClick="{{t.pick}}" style="height: 32px; padding: 0 14px; border-radius: 16px; font-size: 13px; border: 1px solid {{t.bd}}; background: {{t.bg}}; color: {{t.fg}}; font-weight: {{t.fw}}">{{t.label}}</button></template></div>
+            </div>
+            <label class="f2"><span><b style="color: #D85050">*</b> Task Name</span><input class="ipt" value="{{cf.name}}" onChange="{{cfSet.name}}" placeholder="{{cfNamePh}}"></label>
+            <template data-if value="{{cfShowAuto}}" hint-placeholder-val="{{ false }}"><div style="margin-top: -6px; font-size: 12px; color: #007A39">Suggested name: <span class="mono">{{cfAuto}}</span> <button onClick="{{cfUseAuto}}" style="border: 0; background: none; color: #007A39; text-decoration: underline; font-size: 12px; padding: 0">Use</button></div></template>
+
+            <div class="f2"><span><b style="color: #D85050">*</b> Description</span>
+              <div style="border: 1px solid #CDD2D5; border-radius: 8px; overflow: hidden">
+                <div role="toolbar" aria-label="Formatting" style="display: flex; flex-wrap: wrap; gap: 2px; padding: 6px 8px; border-bottom: 1px solid #E8EBED; background: #FAFAFA">
+                  <template data-for list="{{tools}}" as="tl" hint-placeholder-count="10"><button onClick="{{tl.run}}" title="{{tl.title}}" aria-label="{{tl.title}}" style="min-width: 30px; height: 28px; padding: 0 6px; border: 0; border-radius: 4px; background: none; font-size: 13px; color: #2C393E; font-weight: {{tl.fw}}; font-style: {{tl.fs}}; text-decoration: {{tl.td}}">{{tl.label}}</button></template>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: flex-start; margin: 10px 12px 0; padding: 10px 12px; border-radius: 6px; background: #F2FFF8; color: #007A39; font-size: 12px; line-height: 1.5"><span style="width: 16px; height: 16px; border-radius: 50%; background: #00B955; color: #0B1118; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto">i</span>{{cfGuide}}</div>
+                <textarea data-desc="1" aria-label="Description" value="{{cf.desc}}" onChange="{{cfSet.desc}}" placeholder="What needs to be done, why, and what “done” looks like. Supports **bold**, - lists, [links](url) and @mentions" style="display: block; width: 100%; box-sizing: border-box; min-height: 130px; border: 0; outline: 0; padding: 10px 12px; font-size: 13px; line-height: 1.6; resize: vertical"></textarea>
+                <div style="display: flex; justify-content: space-between; padding: 6px 12px; border-top: 1px solid #E8EBED; font-size: 11px; color: #4D5A62"><span>Markdown · @mentions notify people</span><span style="color: {{cfCountFg}}">{{cfCount}}</span></div>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid #E8EBED; padding-top: 12px"><span class="hd" style="font-size: 15px; font-weight: 700">Key details</span> <span style="font-size: 12px; color: #4D5A62">· {{cfTypeName}} template</span></div>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px">
+              <label class="f2"><span><b style="color: #D85050">*</b> Board</span><select class="ipt" value="{{cf.board}}" onChange="{{cfSet.board}}"><template data-for list="{{cfBoards}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}">{{o.l}}</option></template></select></label>
+              <label class="f2"><span>Related</span><select class="ipt" value="{{cf.related}}" onChange="{{cfSet.related}}"><option>Panorama Semanal</option><option>ANZ_Branding_$2 Commission_202612</option><option>Instagram_Boost_Brand Awareness</option><option>BONUS-ROUND</option><option>— None —</option></select></label>
+              <label class="f2"><span><b style="color: #D85050">*</b> Channel</span><select class="ipt" value="{{cf.channel}}" onChange="{{cfSet.channel}}"><option>Email</option><option>Instagram</option><option>YouTube</option><option>LinkedIn</option><option>Website</option><option>Portal Notification</option><option>SMS</option><option>Meta Ads</option></select></label>
+              <label class="f2"><span><b style="color: #D85050">*</b> Regulator</span><select class="ipt" value="{{cf.regulator}}" onChange="{{cfSet.regulator}}"><option>FSC-BR</option><option>ASIC</option><option>FMA</option><option>FSC</option><option>SVG</option></select></label>
+              <label class="f2"><span>Business line</span><select class="ipt" value="{{cf.bline}}" onChange="{{cfSet.bline}}"><option>CFD</option><option>Stocks</option><option>Brand</option><option>IB / Partners</option></select></label>
+              <div class="f2"><span><b style="color: #D85050">*</b> Language versions</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><template data-for list="{{cfLangs}}" as="lg" hint-placeholder-count="5"><button onClick="{{lg.toggle}}" style="height: 30px; padding: 0 12px; border-radius: 15px; font-size: 12px; border: 1px solid {{lg.bd}}; background: {{lg.bg}}; color: {{lg.fg}}">{{lg.label}}</button></template></div></div>
+              <template data-for list="{{cfTpl}}" as="x" hint-placeholder-count="4">
+                <label class="f2" style="grid-column: {{x.span}}"><span>{{x.label}}</span><input class="ipt" value="{{x.val}}" onChange="{{x.set}}" placeholder="{{x.ph}}"></label>
+              </template>
+              <div class="f2"><span>Attachments included</span><div style="display: flex; gap: 6px"><template data-for list="{{cfAttachOpts}}" as="ao" hint-placeholder-count="2"><button onClick="{{ao.pick}}" style="height: 32px; padding: 0 16px; border-radius: 6px; font-size: 13px; border: 1px solid {{ao.bd}}; background: {{ao.bg}}; color: {{ao.fg}}">{{ao.label}}</button></template></div></div>
+              <div class="f2"><span>Attachments</span><button style="align-self: flex-start; height: 32px; padding: 0 14px; border: 1px dashed #A3ADB3; border-radius: 6px; background: #FAFAFA; font-size: 13px; color: #3A464D">Click or drop to upload</button></div>
+            </div>
+          </div>
+
+          <aside style="flex: 1 1 280px; max-width: 320px">
+            <div style="border: 1px solid #E8EBED; border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; gap: 8px"><span class="hd" style="font-weight: 700; font-size: 15px">Details</span><span class="tag" style="margin-left: auto; background: #FAFAFA; border-color: #CDD2D5; color: #3A464D">Todo</span></div>
+              <label class="f2"><span><b style="color: #D85050">*</b> Owner / Assignee</span><select class="ipt" value="{{cf.owner}}" onChange="{{cfSet.owner}}"><option>Vinicius Marcelino Torres</option><option>Christine Hong</option><option>Nikki Wang</option><option>Stephanie Marin</option></select></label>
+              <div class="f2"><span>Reporter</span><div style="display: flex; align-items: center; gap: 8px; height: 32px"><span style="width: 24px; height: 24px; border-radius: 50%; background: #2C393E; color: #fff; font-size: 10px; display: inline-flex; align-items: center; justify-content: center">NW</span>Nikki Wang (auto)</div></div>
+              <div class="f2"><span>Approvers (multi-select)</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><template data-for list="{{cfAppr}}" as="ap" hint-placeholder-count="4"><button onClick="{{ap.toggle}}" style="height: 28px; padding: 0 10px; border-radius: 14px; font-size: 12px; border: 1px solid {{ap.bd}}; background: {{ap.bg}}; color: {{ap.fg}}">{{ap.label}}</button></template></div></div>
+              <label class="f2"><span>Start date</span><input class="ipt" type="date" value="{{cf.start}}" onChange="{{cfSet.start}}"></label>
+              <label class="f2"><span><b style="color: #D85050">*</b> Due date</span><input class="ipt" type="date" value="{{cf.due}}" onChange="{{cfSet.due}}"></label>
+              <div style="margin-top: -6px"><span class="tag" style="background: {{cfPri.bg}}; border-color: {{cfPri.bd}}; color: {{cfPri.fg}}">Priority (auto) · {{cfPri.t}}</span></div>
+              <label class="f2"><span>Post date</span><input class="ipt" type="date" value="{{cf.post}}" onChange="{{cfSet.post}}"></label>
+              <label class="f2"><span>Labels</span><input class="ipt" value="{{cf.labels}}" onChange="{{cfSet.labels}}" placeholder="e.g. footer, legal"></label>
+            </div>
+            <div style="margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #FAFAFA; font-size: 12px; color: #4D5A62; line-height: 1.6">The owner is notified on create; approvers are notified when the task moves to Review. Every change is recorded in the activity log.</div>
+          </aside>
+        </div>
+        <div style="display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 14px 26px; border-top: 1px solid #E8EBED"><span style="margin-right: auto; font-size: 12px; color: #B23A3A">{{cfErr}}</span><button onClick="{{closeCreate}}" style="height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; font-weight: 600; color: #2C393E">Cancel</button><button onClick="{{doCreate}}" style="height: 40px; padding: 0 20px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600">Create Task</button></div>
+      </div>
+    </div>
+  </template>
+
+  <template data-if value="{{reqForm}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.35); display: flex; align-items: flex-start; justify-content: center; padding-top: 70px">
+      <div role="dialog" aria-label="New request" style="width: 600px; max-width: 92%; background: #fff; border-radius: 20px; padding: 28px; font-size: 13px">
+        <div style="display: flex; align-items: center"><span class="hd" style="font-size: 17px; font-weight: 600">New request</span><button onClick="{{closeReqForm}}" aria-label="Close" style="margin-left: auto; border: 0; background: none; font-size: 20px; color: #3A464D">×</button></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Requester team</span><select class="ipt" value="{{rf.team}}" onChange="{{rf.setTeam}}"><option>FSC · LATAM</option><option>IFs / Lives Assets</option><option>Global</option><option>AU / NZ</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Asset type</span><select class="ipt" value="{{rf.asset}}" onChange="{{rf.setAsset}}"><option>Social static</option><option>Banner</option><option>Video</option><option>Slide deck</option><option>Photo edit</option></select></label>
+          <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Title</span><input class="ipt" value="{{rf.title}}" onChange="{{rf.setTitle}}" placeholder="e.g. socials IB assets"></label>
+          <div style="grid-column: span 2; padding: 8px 10px; background: #F2FFF8; border: 1px solid #99FFC8; border-radius: 6px"><span style="font-size: 11px; color: #007A39">Auto name</span><div style="font-variant-numeric: tabular-nums; font-weight: 600; margin-top: 2px">{{rf.auto}}</div></div>
+          <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px"><span>Deliverables (one per line → subitems)</span><textarea value="{{rf.subs}}" onChange="{{rf.setSubs}}" style="height: 64px; border: 1px solid #CDD2D5; border-radius: 6px; padding: 8px 10px; font-size: 13px; resize: vertical"></textarea></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Needed by</span><input class="ipt" type="date" value="{{rf.needed}}" onChange="{{rf.setNeeded}}"></label>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span>Lead time</span><span class="tag" style="align-self: flex-start; line-height: 28px; padding: 0 10px; background: {{rf.ltBg}}; border-color: {{rf.ltBd}}; color: {{rf.ltFg}}">{{rf.lt}}</span></div>
+          <label style="grid-column: span 2; display: flex; flex-direction: column; gap: 6px"><span>Brief · purpose / reference links</span><textarea value="{{rf.brief}}" onChange="{{rf.setBrief}}" style="height: 56px; border: 1px solid #CDD2D5; border-radius: 6px; padding: 8px 10px; font-size: 13px; resize: vertical"></textarea></label>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px"><button onClick="{{closeReqForm}}" style="height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; font-weight: 600; color: #2C393E">Cancel</button><button onClick="{{submitReq}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600">Submit request</button></div>
+      </div>
+    </div>
+  </template>
+
+  <template data-if value="{{assignOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.35); display: flex; align-items: flex-start; justify-content: center; padding-top: 110px">
+      <div role="dialog" aria-label="Accept and assign" style="width: 520px; max-width: 92%; background: #fff; border-radius: 20px; padding: 28px; font-size: 13px">
+        <div style="display: flex; align-items: center"><span class="hd" style="font-size: 17px; font-weight: 600">Accept & assign</span><button onClick="{{closeAssign}}" aria-label="Close" style="margin-left: auto; border: 0; background: none; font-size: 20px; color: #3A464D">×</button></div>
+        <div style="margin-top: 10px; padding: 10px 12px; background: #FAFAFA; border-radius: 6px; overflow-wrap: anywhere">{{asg.name}}<div style="font-size: 12px; color: #4D5A62; margin-top: 4px">{{asg.meta}}</div></div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Owner</span><select class="ipt" value="{{asg.owner}}" onChange="{{asg.setOwner}}"><option>Nikki Wang</option><option>Vinicius Marcelino Torres</option><option>Christine Hong</option><option>Stephanie Marin</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span>Approver</span><select class="ipt" value="{{asg.approver}}" onChange="{{asg.setApprover}}"><option>Nikki Wang</option><option>Vinicius Marcelino Torres</option><option>Christine Hong</option><option>Stephanie Marin</option></select></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span>Due Date</span><input class="ipt" value="{{asg.due}}" readonly></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span>Board</span><input class="ipt" value="LATAM · ES / Demands" readonly></label>
+        </div>
+        <div style="font-size: 12px; color: #4D5A62; margin-top: 10px">On confirm: a Request task is created (subitems included), the owner is notified and the requester can track progress here.</div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px"><button onClick="{{closeAssign}}" style="height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; font-weight: 600; color: #2C393E">Cancel</button><button onClick="{{doAssign}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600">Create Task</button></div>
+      </div>
+    </div>
+  </template>
+
+  <template data-if value="{{nbOpen}}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 9; background: rgba(0,0,0,.35); display: flex; align-items: flex-start; justify-content: center; padding-top: 110px">
+      <div role="dialog" aria-label="New board" style="width: 540px; max-width: 92%; background: #fff; border-radius: 20px; padding: 28px; font-size: 13px">
+        <div style="display: flex; align-items: center"><span class="hd" style="font-size: 17px; font-weight: 600">New board</span><button onClick="{{nbClose}}" aria-label="Close" style="margin-left: auto; border: 0; background: none; font-size: 20px; color: #3A464D">×</button></div>
+        <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 16px">
+          <label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Folder</span><select class="ipt" value="{{nb.folder}}" onChange="{{nb.setFolder}}"><template data-for list="{{nb.opts}}" as="o" hint-placeholder-count="5"><option value="{{o.id}}">{{o.name}}</option></template><option value="__new">+ New folder…</option></select></label>
+          <template data-if value="{{nb.isNewFolder}}" hint-placeholder-val="{{ false }}"><label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> New folder name</span><input class="ipt" value="{{nb.newFolder}}" onChange="{{nb.setNewFolder}}" placeholder="e.g. ZM VIETNAM"></label></template>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span><span style="color: #D85050">*</span> Board name</span><input class="ipt" value="{{nb.name}}" onChange="{{nb.setName}}" placeholder="e.g. TikTok · KR"></label>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span>Template</span>
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+              <template data-for list="{{nb.tpls}}" as="t" hint-placeholder-count="4"><button onClick="{{t.pick}}" style="text-align: left; padding: 10px 12px; border-radius: 8px; border: 1px solid {{t.bd}}; background: {{t.bg}}; font-size: 13px; color: #2C393E"><div style="font-weight: 600">{{t.name}}</div><div style="font-size: 11px; color: #4D5A62; margin-top: 2px">{{t.desc}}</div></button></template>
+            </div>
+          </div>
+          <div style="font-size: 12px; color: #4D5A62">Visibility follows Portal roles: members of this folder can see it.</div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px"><button onClick="{{nbClose}}" style="height: 40px; padding: 0 16px; border: 1px solid #CDD2D5; border-radius: 12px; background: #fff; font-weight: 600; color: #2C393E">Cancel</button><button onClick="{{nbCreate}}" style="height: 40px; padding: 0 18px; border: 0; border-radius: 12px; background: #00B955; color: #2C393E; font-weight: 600">Create board</button></div>
+      </div>
+    </div>
+  </template>
+
+  <template data-if value="{{hasToast}}" hint-placeholder-val="{{ false }}">
+    <div role="status" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 10; background: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 6px 16px rgba(0,0,0,.12); font-size: 14px; display: flex; gap: 8px; align-items: center"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{toastC}}; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center">{{toastI}}</span>{{toast}}</div>
+  </template>
+</div>
+</script>
+<script>
+(function () {
+  // Minimal runtime for the {{hole}} / sc-for / sc-if template format used in this page.
+  let root, comp, scheduled = false, suspend = false;
+  const EVT = { onclick: 'click', onkeydown: 'keydown', ondragstart: 'dragstart', ondragover: 'dragover', ondrop: 'drop', ondragend: 'dragend' };
+  function get(ctx, path) {
+    path = path.trim();
+    if (path === 'true') return true; if (path === 'false') return false;
+    if (/^-?\d+(\.\d+)?$/.test(path)) return +path;
+    const parts = path.split('.'); let v, found = false;
+    for (const c of ctx) { if (c != null && typeof c === 'object' && parts[0] in c) { v = c[parts[0]]; found = true; break; } }
+    if (!found) return undefined;
+    for (let i = 1; i < parts.length; i++) { if (v == null) return undefined; v = v[parts[i]]; }
+    return v;
+  }
+  const WHOLE = /^\s*\{\{([^}]+)\}\}\s*$/;
+  function interp(str, ctx) {
+    const m = str.match(WHOLE); if (m) return get(ctx, m[1]);
+    return str.replace(/\{\{([^}]+)\}\}/g, (_, p) => { const v = get(ctx, p); return v == null ? '' : String(v); });
+  }
+  let keyN = 0;
+  function renderInto(parent, nodes, ctx) { nodes.forEach((n) => renderNode(parent, n, ctx)); }
+  function renderNode(parent, n, ctx) {
+    if (n.nodeType === 3) { const t = interp(n.nodeValue, ctx); parent.appendChild(document.createTextNode(t == null ? '' : String(t))); return; }
+    if (n.nodeType !== 1) return;
+    if (n.tagName === 'TEMPLATE' && n.hasAttribute('data-for')) {
+      const list = interp(n.getAttribute('list') || '', ctx) || []; const as = n.getAttribute('as') || 'item';
+      list.forEach((item, i) => renderInto(parent, Array.from(n.content.childNodes), [{ [as]: item, $index: i }, ...ctx]));
+      return;
+    }
+    if (n.tagName === 'TEMPLATE' && n.hasAttribute('data-if')) {
+      if (interp(n.getAttribute('value') || '', ctx)) renderInto(parent, Array.from(n.content.childNodes), ctx);
+      return;
+    }
+    const el = n.namespaceURI && n.namespaceURI !== 'http://www.w3.org/1999/xhtml' ? document.createElementNS(n.namespaceURI, n.localName) : document.createElement(n.localName);
+    el.setAttribute('data-k', 'k' + (keyN++));
+    const props = {};
+    for (const a of Array.from(n.attributes)) {
+      const name = a.name;
+      if (name.startsWith('hint-')) continue;
+      if (EVT[name] || name === 'onchange') {
+        const fn = interp(a.value, ctx); if (typeof fn !== 'function') continue;
+        let type = EVT[name];
+        if (name === 'onchange') { const tag = n.localName, tp = (n.getAttribute('type') || '').toLowerCase(); type = (tag === 'select' || tp === 'checkbox' || tp === 'radio') ? 'change' : 'input'; }
+        el.addEventListener(type, (e) => {
+          if (type === 'dragstart') suspend = true;
+          if (type === 'drop') suspend = false;
+          fn(e);
+        });
+        continue;
+      }
+      if (name === 'value' || name === 'checked' || name === 'disabled' || name === 'readonly') { props[name] = interp(a.value, ctx); continue; }
+      const v = interp(a.value, ctx);
+      if (v === false || v == null) continue;
+      el.setAttribute(name, v === true ? '' : String(v));
+    }
+    renderInto(el, Array.from(n.childNodes), ctx);
+    if ('value' in props) el.value = props.value == null ? '' : props.value;
+    if ('checked' in props) el.checked = !!props.checked;
+    if ('disabled' in props) el.disabled = !!props.disabled;
+    if ('readonly' in props) el.readOnly = props.readonly === '' || !!props.readonly;
+    parent.appendChild(el);
+  }
+  function flush() {
+    scheduled = false; if (suspend) return;
+    const act = document.activeElement, key = act && act.getAttribute && act.getAttribute('data-k');
+    let sel = null; try { sel = act && act.selectionStart != null ? [act.selectionStart, act.selectionEnd] : null; } catch (e) {}
+    const scrolls = Array.from(root.querySelectorAll('[data-k]')).filter((x) => x.scrollTop > 0).map((x) => [x.getAttribute('data-k'), x.scrollTop]);
+    keyN = 0;
+    const frag = document.createDocumentFragment();
+    renderInto(frag, Array.from(TPL.content.childNodes), [comp.renderVals(), comp.state]);
+    root.replaceChildren(frag);
+    scrolls.forEach(([k, t]) => { const x = root.querySelector('[data-k="' + k + '"]'); if (x) x.scrollTop = t; });
+    if (key) { const x = root.querySelector('[data-k="' + key + '"]'); if (x && (x.tagName === 'INPUT' || x.tagName === 'TEXTAREA' || x.tagName === 'SELECT')) { x.focus(); if (sel) try { x.setSelectionRange(sel[0], sel[1]); } catch (e) {} } }
+  }
+  window.DCLogic = class { constructor(props) { this.props = props || {}; this.state = {}; } setState(p) { const patch = typeof p === 'function' ? p(this.state) : p; this.state = { ...this.state, ...patch }; if (!scheduled) { scheduled = true; queueMicrotask(flush); } } forceUpdate() { this.setState({}); } };
+  document.addEventListener('dragend', () => { if (suspend) { suspend = false; flush(); } });
+  let TPL;
+  window.__mount = function (Component) {
+    TPL = document.createElement('template'); TPL.innerHTML = document.getElementById('tpl').textContent;
+    root = document.getElementById('app'); comp = new Component({}); flush(); if (comp.componentDidMount) comp.componentDidMount();
+  };
+})();
+</script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const br = (id, g, name, st, due, post, link, extra) => ({ id, g, sp: 'br', bd: 'latam/Email Marketing · PT', type: 'Content', name, related: 'Panorama Semanal', owner: 'Vinicius Marcelino Torres', approver: 'Stephanie Marin', st, due, post, link: link || '', desc: 'Newsletter semanal para a base (PT).', check: [], comments: [], timeline: [{ t: '2026-11-20', txt: 'Created By Vinicius Marcelino Torres' }], ...(extra || {}) });
+    this.state = {
+      folders: [
+      { id: 'global', name: 'ZM GLOBAL', desc: 'SVG · Global (EN)', boards: ['Team Requests', 'Clients Communications', 'Website Management', 'Campaigns 2026', 'Instagram · EN', 'YouTube · EN', 'Paid Ads'] },
+      { id: 'anz', name: 'ZM ANZ', desc: 'ASIC · FMA · Australia & New Zealand', boards: ['Email · AU', 'Email · NZ', 'Meta Ads', 'Instagram Boost', 'Website', 'Compliance Review'] },
+      { id: 'korea', name: 'ZM KOREA', desc: 'Korea', boards: ['Instagram · KR', 'YouTube · KR', 'Email · KR', 'Portal Notifications · KR'] },
+      { id: 'latam', name: 'ZM LATAM', desc: 'FSC · Brazil & Latin America (PT / ES)', boards: ['Campaigns 2026', 'Events', 'Courses & Webinars', 'Instagram · PT', 'Instagram · ES', 'YouTube · PT', 'YouTube · ES', 'LinkedIn · PT', 'Email Marketing · PT', 'Influencers', 'Website · PT'] },
+      { id: 'biid', name: 'BIID Markets', desc: 'Standalone brand', boards: ['Campaigns 2026', 'Social', 'Email', 'Website'] }
+    ],
+      cf: null, nb: null, view: 'home', homeTab: 'recents', board: 'all', fclosed: { korea: true, biid: true }, space: 'all', calMonth: 12, calField: 'post', reqTab: 'new', reqForm: false, assignId: null, asgOwner: 'Nikki Wang', asgApprover: 'Nikki Wang', rf: { team: 'FSC · LATAM', asset: 'Social static', title: '', subs: '', needed: '2026-12-19', brief: '' },
+      requests: [
+        { id: 101, team: 'IFs / Lives Assets', name: 'FSC-ES-LATAM_Socials_Assets', asset: 'Social static', subs: ['[deliverable 1]', '[deliverable 2]'], needed: '2026-12-12', status: 'New', by: 'LATAM team', at: 'Dec 8' },
+        { id: 102, team: 'IFs / Lives Assets', name: 'FSC-ES-LATAM_socials_Facebook_Banner', asset: 'Banner', subs: [], needed: '2026-11-19', status: 'Done', by: 'LATAM team', at: 'Nov 12' },
+        { id: 103, team: 'FSC · LATAM', name: 'FSC-ES-LATAM_Slide_presentation', asset: 'Slide deck', subs: [], needed: '2026-11-28', status: 'Done', by: 'LATAM team', at: 'Nov 20' },
+        { id: 104, team: 'Global', name: 'Presentation Deck - Design', asset: 'Slide deck', subs: [], needed: '2026-12-15', status: 'New', by: 'Global team', at: 'Dec 9' }
+      ], closed: {}, popId: null, openId: null, draft: '', asCheck: false, toast: '', toastBad: false, create: false, newName: '', nextId: 20, drag: null,
+      items: [
+        { id: 1, g: 'nov', sp: 'anz', bd: 'anz/Meta Ads', type: 'Review', name: 'ZERO_Markets_Meta_Dec_Compliance_Copy_AU_NZ', related: 'ANZ_Branding_$2 Commission_202612', owner: 'Christine Hong', approver: 'Eric (AU), Yolanda Liu (NZ)', extra: [{ k: 'Channel', v: 'Meta Ads' }, { k: 'Regulator', v: 'ASIC · FMA' }, { k: 'Language versions', v: 'EN' }, { k: 'Material', v: 'SharePoint Word doc · AU = Section 1 · NZ = Section 2' }], appr: { AU: 'ok', NZ: 'changes' }, st: 'In Progress', due: '2026-11-25', post: '—', link: '',
+          desc: 'Can you please review the Meta copies? AU in section 1, NZ in section 2.\nLink: SharePoint Word doc',
+          check: [{ tag: 'Website', t: 'Website still shows NZ$2.50 / side — update before the ads go live', done: false }, { tag: 'S1 · S9 · S3', t: 'NZ$1 commission must state per side, per standard lot, FX & Gold CFDs, Super Zero account', done: false }, { tag: 'Claim', t: 'Confirm whether “No minimum deposit” conflicts with the NZ$20 minimum opening balance', done: false }, { tag: 'C1 Card 6', t: 'Confirm Shares & ETFs are commission-free and add “Spreads and other trading costs may apply.”', done: false }, { tag: 'Claims', t: 'Remove “No conditions”; “trusted local Kiwi broker” → “local Kiwi broker”; “Expert support” → “Customer support”', done: false }],
+          comments: [{ a: 'Yolanda', t: '2026-12-08 13:32', txt: 'Compliance comments 1–5 (split into the change requests above)' }, { a: 'Christine Hong', t: '2026-12-03 18:01', txt: '@Yolanda Liu we had some changes on the NZ Meta Ad copies, can you please review again?' }],
+          timeline: [{ t: '2026-11-23 17:44', txt: 'Created By Christine Hong' }, { t: '2026-11-24 11:30', txt: 'In Progress By Nikki Wang' }, { t: '2026-12-08 13:32', txt: 'NZ changes requested (5) → In Progress · Yolanda' }] },
+        br(2, 'nov', 'ZMB-PT-BRASIL-EMAIL-03_Panorama-Semanal', 'Done', '2026-11-16', '2026-11-16', 'marketing.zeromarkets.com/ata-do-fed-nvidia…'),
+        br(3, 'nov', 'ZMB-PT-BRASIL-EMAIL-05_Panorama-Semanal', 'In Progress', '2026-11-30', '2026-11-30'),
+        br(4, 'nov', 'ZMB-PT-BRASIL-EMAIL-06-Curadoria', 'In Progress', '2026-11-27', '2026-11-30'),
+        br(5, 'nov', 'ZMB-PT-BRASIL-EMAIL-Relatório-do-mês', 'In Progress', '2026-11-30', '2026-12-03', '', {
+          extra: [{ k: 'Channel', v: 'Email' }, { k: 'Regulator', v: 'FSC-BR' }, { k: 'Language versions', v: 'PT' }, { k: 'Objetivo', v: 'Gerar conexão' }, { k: 'Formato · ID Visual', v: 'DOCx · Vigente' }],
+          desc: 'DESCRIÇÃO: Newsletter com informações resumidas do mês de novembro.\nOBJETIVO: Gerar conexão · CANAL: Email · FORMATO: DOCx',
+          check: [{ tag: 'GIF 01', t: 'Consider a GIF that better matches the market move (owner reply: keep it)', done: true }, { tag: 'CTA', t: 'Keep only one CTA link at the end (currently three: carteira / relatório / curso)', done: false }],
+          comments: [{ a: 'Stephanie Marin', t: '2026-12-01 10:26', txt: '@Vinicius tem 03 links no final… Deixa só um' }, { a: 'Vinicius Marcelino Torres', t: '2026-11-28 05:39', txt: '@Stephanie Marin segue para aprovação' }],
+          timeline: [{ t: '2026-11-20', txt: 'Created By Vinicius Marcelino Torres' }, { t: '2026-11-28', txt: 'In Progress → Review · Vinicius' }, { t: '2026-12-01', txt: 'Review → In Progress (sent back · 2 change requests) · Stephanie · Post date Nov 30 → Dec 3' }] }),
+        br(6, 'dec', 'ZMB-PT-BRASIL-EMAIL-07_Panorama-Semanal', 'Review', '2026-12-10', '2026-12-14'),
+        br(7, 'dec', 'ZMB-PT-BRASIL-EMAIL-08_Panorama-Semanal', 'Todo', '2026-12-18', '2026-12-21'),
+        // ---- Clients Communications (Jira CRRA) ----
+        ...[
+          ['CRRA-41', 'BR SE email footer update', 'Todo', '2026-08-31', 'lingyang', 'Email', {
+            desc: 'Update the BR SE email footer: add the line “Please refer to our official website for all relevant legal documents and disclosures.”\nHyperlink “all relevant legal documents” to the legal documents page on our Brazil website.',
+            extra: [{ k: 'Reporter', v: 'Amelia Wang' }, { k: 'Business line', v: 'Stocks' }, { k: 'Language versions', v: 'English · Portuguese' }, { k: 'Regulator', v: 'FSC-BR' }, { k: 'Attachments included', v: 'No' }, { k: 'Landing page / link', v: 'Email Footer' }, { k: 'Variables', v: 'NA' }] }],
+          ['CRRA-57', 'DSG&Trona deposit / withdrawal channel: add face verification', 'Todo', '—', '—', 'Notification'],
+          ['CRRA-60', 'KR portal notification rebuild', 'Todo', '—', '—', 'Portal Notification'],
+          ['CRRA-90', 'ZERO Markets BR CFD sunset', 'Todo', '2026-12-31', 'lingyang', 'Email'],
+          ['CRRA-91', 'NZ: new system notification email', 'Todo', '—', 'lingyang', 'Email'],
+          ['CRRA-92', 'Novolink manual face review: new support email notification', 'Todo', '—', 'lingyang', 'Email'],
+          ['CRRA-17', 'BR CFD email footer & legal documents update', 'In Progress', '2026-07-17', 'lingyang', 'Email'],
+          ['CRRA-61', 'Email template update', 'In Progress', '2026-11-30', 'lingyang', 'Email'],
+          ['CRRA-83', 'MT download link update', 'In Progress', '2026-10-30', 'lingyang', 'Email'],
+          ['CRRA-67', 'CFD (all regions): deposit & withdrawal success / failure emails', 'In Progress', '2026-09-11', 'lingyang', 'Email'],
+          ['CRRA-77', 'BR ZERO Capital in-app message & SMS notification', 'In Progress', '2026-10-18', '—', 'SMS'],
+          ['CRRA-8', 'SE-BR notifications: trading campaign series (update + new)', 'Review', '—', '—', 'Notification'],
+          ['CRRA-16', 'TradingView account integration', 'Review', '2026-07-31', 'lingyang', 'Email'],
+          ['CRRA-75', 'USDT:USD high-volatility rate alert', 'Review', '2026-10-23', 'lingyang', 'Email'],
+          ['CRRA-25', 'Audit CFD-BR in-app messages for legal documents and replace where found', 'Review', '—', '—', 'Portal Notification'],
+          ['CRRA-51', 'SpaceX CFD Launch Campaign', 'Review', '2026-07-31', 'lingyang', 'Email'],
+          ['CRRA-46', 'SpaceX CFD Launch Campaign', 'Review', '2026-07-27', '—', 'Notification'],
+          ['CRRA-6', 'KR - Promotion App Push', 'Done', '2026-06-18', '—', 'App Push'],
+          ['CRRA-12', 'KR-6.29 WTI Promotion-SMS/Portal', 'Done', '2026-06-29', '—', 'SMS'],
+          ['CRRA-7', 'SE-BR emails: trading campaign series (update + new)', 'Done', '2026-07-03', 'lingyang', 'Email'],
+          ['CRRA-86', 'OA system: new email templates', 'Done', '—', 'lingyang', 'Email'],
+          ['CRRA-82', 'HRM system: work-email notification template', 'Done', '2026-10-30', 'lingyang', 'Email']
+        ].map((r, i) => ({ id: 200 + i, key: r[0], sp: 'global', bd: 'global/Clients Communications', type: 'Request', name: r[1], related: 'Clients Communications', owner: r[4], approver: 'Amelia Wang', st: r[2], due: r[3], post: '—', link: r[2] === 'Done' ? 'sent' : '',
+          desc: (r[6] && r[6].desc) || r[1], extra: [{ k: 'Channel', v: r[5] }].concat((r[6] && r[6].extra) || []), check: [], comments: [], timeline: [{ t: '2026', txt: 'Imported from Jira · ' + r[0] }] })),
+        // ---- Website Management (Jira WM) ----
+        ...[
+          ['WM-260', 'nz website-psp update', 'Todo', '—', 'Y'],
+          ['WM-250', 'WTI Rollover Date Update', 'Todo', '—', '—'],
+          ['WM-254', 'Holiday Hour Update', 'Todo', '—', '—'],
+          ['WM-258', 'WTI Rollover Date Update', 'Todo', '—', '—'],
+          ['WM-259', 'Holiday Hour Update', 'Todo', '—', '—'],
+          ['WM-226', 'KR-landing page development', 'Review', '—', 'Y'],
+          ['WM-255', 'NISE - EU website legal documents update', 'Review', '2026-11-02', 'Y'],
+          ['WM-248', 'remove “TORNEO” button from the top navigation bar in Latam Website', 'Review', '2026-10-15', 'Y'],
+          ['WM-231', 'KR Global Indices - Landing page dev', 'Review', '2026-06-18', 'Y'],
+          ['WM-235', 'Latam website content fix', 'Review', '2026-07-06', 'Y'],
+          ['WM-179', 'WTC Partner Rewards LPs (EN/KO/ES/MN/BR)', 'Done', '—', 'JO'],
+          ['WM-251', 'Remove the symbol AvalonBay Communities Inc (AVB.xnys) from our website.', 'Done', '—', 'lingyang'],
+          ['WM-252', 'US Daylight Saving Time ends: Website product trading hours updated', 'Done', '—', 'lingyang'],
+          ['WM-196', 'WTI Rollover Date Update', 'Done', '—', '—'],
+          ['WM-1', 'NZ Website (KR translation) Update', 'Done', '2024-12-17', 'JO']
+        ].map((r, i) => ({ id: 300 + i, key: r[0], sp: 'global', bd: 'global/Website Management', type: 'Content', name: r[1], related: 'Website Management', owner: r[4], approver: '—', st: r[2], due: r[3], post: '—', link: r[2] === 'Done' ? 'live' : '',
+          desc: r[1], extra: [{ k: 'Channel', v: 'Website' }], check: [], comments: [], timeline: [{ t: '2026', txt: 'Imported from Jira · ' + r[0] }] })),
+        // ---- EN | Instagram (Monday) ----
+        ...[
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_105_Why-Interest-Rates-Affect-Everythi…', 'Done', '2026-11-02', 1],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_92_3-Things-To-Check-Before-The-Jobs-…', 'Done', '2026-11-05', 3],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_102_The-4-Question-Checklist-Before-Yo…', 'Done', '2026-11-10', 4],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_99_Support-And-Resistance:-How-To-Sp…', 'Done', '2026-11-14', 4],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_103_RSI:-Reading-Overbought-And-Over…', 'Done', '2026-11-17', 3],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_90_3-Mistakes-That-Wreck-New-Traders…', 'Done', '2026-11-21', 3],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_93_Stop-Loss:-The-One-Rule-Before-Any…', 'Done', '2026-11-24', 2],
+          ['(TO DO) EDITORIAL - Video - NOV26', 'SVG-EN-ALL_IG_video_rl_104_3-Historical-Market-Bubbles-and-What-They-Have-in-Common_261124', 'Done', '2026-11-28', 1],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_58_Do You Actually Have a Trading Plan_2…', 'Done', '2026-12-03', 2],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_59_Stop Chasing the Price. Use These Or…', 'Done', '2026-12-05', 2],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_60_ Slippage Isn’t Always Bad_261210', 'In Progress', '2026-12-10', 2],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_61_OPEN 24 HOURS. NOT AWAKE 24 HO…', 'In Progress', '2026-12-12', 2],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_125_What-Does-Nvidia-Actually-Sell_261…', 'In Progress', '2026-12-24', 1],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_113_Why-Good-News-Can-Make-a-Curre…', 'In Progress', '2026-12-26', 1],
+          ['EDITORIAL - Video - DEC26', 'SVG-EN-ALL_IG_video_rl_114_Hedging-What-It-Means-and-How-It…', 'In Progress', '2026-12-31', 1],
+          ['(TO DO) EDITORIAL - Post - DEC26', 'SVG-EN-ALL_IG_static_crsl_Economic-Calendar_261130', 'Done', '2026-11-30', 2],
+          ['(TO DO) EDITORIAL - Post - DEC26', 'SVG-EN-ALL_IG_static_crsl_Non-Farm-Payroll_261203', 'Done', '2026-12-03', 0],
+          ['(TO DO) EDITORIAL - Post - DEC26', 'SVG-EN-ALL_IG_static_crsl_ Education_Why Do Spreads Widen Aro…', 'Done', '2026-12-04', 2],
+          ['(TO DO) EDITORIAL - Post - DEC26', 'SVG-EN-ALL_IG_static_crsl_Economic-Calendar_261207', 'Done', '2026-12-07', 1],
+          ['(TO DO) EDITORIAL - Post - DEC26', 'SVG-EN-ALL_IG_static_crsl_FOMC Education_Rates on Hold. Why …', 'Review', '2026-12-11', 2],
+          ['(TO DO) EDITORIAL - Post - DEC26', 'SVG-EN-ALL_IG_static_post_Education_Why-did my order fill at dif…', 'Review', '2026-12-13', 2]
+        ].map((r, i) => ({ id: 400 + i, key: 'IG-' + (i + 1), grp: r[0], sp: 'global', bd: 'global/Instagram · EN', type: 'Content', name: r[1], related: r[0].replace('(TO DO) ', ''), owner: r[2] === 'Done' ? '—' : 'MC', approver: '—', st: r[2], due: r[3], post: r[3], link: r[2] === 'Done' ? 'instagram.com/zeromarkets' : '',
+          desc: r[2] === 'In Progress' ? 'Monday status: Edit + Cover' : r[2] === 'Review' ? 'Monday status: Approval' : 'Published', extra: [{ k: 'Channel', v: 'Instagram' }, { k: 'Monday group', v: r[0] }], check: [], comments: Array.from({ length: r[4] }, (_, j) => ({ a: 'Update ' + (j + 1), t: 'Monday', txt: '(imported from Monday updates)' })), timeline: [{ t: '2026', txt: 'Imported from Monday · EN | Instagram' }] })),
+      ]
+    };
+  }
+  flash(t, bad) { this.setState({ toast: t, toastBad: !!bad }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  upd(id, fn) { this.setState({ items: this.state.items.map((x) => (x.id === id ? fn(x) : x)) }); }
+  setStatus(x, st) {
+    this.setState({ popId: null });
+    if (st === x.st) return;
+    if (st === 'Done' && x.type === 'Content' && !x.link) { this.setState({ openId: x.id }); this.flash('Add the post link before marking a Content task as Done', true); return; }
+    if (st === 'Done' && x.check.some((c) => !c.done)) { this.setState({ openId: x.id }); this.flash('Resolve all change requests before marking as Done', true); return; }
+    const first = x.approver.split(',')[0];
+    this.upd(x.id, (y) => ({ ...y, st, timeline: [...y.timeline, { t: '2026-12-09', txt: y.st + ' → ' + st + ' · Nikki Wang' }] }));
+    if (st === 'Review' || st === 'Final Approval') this.flash('Approver notified: ' + x.approver);
+    else if (st === 'Done') this.flash('Done · notified ' + first);
+  }
+  componentDidMount() {
+    const tick = () => this.setState({ now: Date.now() });
+    this._wcT = setTimeout(() => { tick(); this._wcI = setInterval(tick, 60000); }, 60000 - (Date.now() % 60000) + 50);
+  }
+  componentWillUnmount() { clearTimeout(this._wcT); clearInterval(this._wcI); }
+  worldClock() {
+    const s = this.state; const nowMs = s.now || Date.now(); const shift = s.wcShift || 0;
+    const nowD = new Date(nowMs); const t = new Date(nowMs + shift * 3600000);
+    const pinned = s.wcPinned || ['GMT', 'CET', 'BJT', 'SYD']; const sel = s.wcSel || 'SYD';
+    const off = (tz, d) => { const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(d).forEach((x) => { p[x.type] = x.value; });
+      return Math.round((Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour % 24, +p.minute) - Math.floor(d.getTime() / 60000) * 60000) / 60000) / 60; };
+    const hm = (tz, d) => new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(d);
+    const KEYS = [[0, '#141B31'], [4.5, '#141B31'], [5.5, '#5B4148'], [6.5, '#E0915A'], [7.5, '#C8BFAE'], [8.5, '#8EC3EC'], [15.5, '#8EC3EC'], [16.5, '#C8BFAE'], [17.5, '#E0915A'], [18.5, '#5B4148'], [19.5, '#141B31'], [24, '#141B31']];
+    const col = (h) => { h = ((h % 24) + 24) % 24; let k = 0; while (KEYS[k + 1][0] < h) k++; const [h0, c0] = KEYS[k], [h1, c1] = KEYS[k + 1]; const f = h1 === h0 ? 0 : (h - h0) / (h1 - h0);
+      const ch = (c, i) => parseInt(c.slice(1 + i * 2, 3 + i * 2), 16); return '#' + [0, 1, 2].map((i) => Math.round(ch(c0, i) + (ch(c1, i) - ch(c0, i)) * f).toString(16).padStart(2, '0')).join(''); };
+    const ctr = (o) => (Math.max(-12, Math.min(12, o)) + 12.5) / 25 * 100;
+    const pct = (o) => ctr(o).toFixed(2) + '%';
+    const uh = (d) => d.getUTCHours() + d.getUTCMinutes() / 60;
+    const grad = (d) => { const u = uh(d); const st = []; for (let i = -12; i <= 12; i++) st.push(col(u + i) + ' ' + ctr(i).toFixed(2) + '%'); return 'linear-gradient(90deg, ' + st.join(', ') + ')'; };
+    const wrap = (o) => { while (o > 12.5) o -= 24; while (o < -11.5) o += 24; return o; };
+    const C = [['GMT', 'London', 'Europe/London'], ['CET', 'Frankfurt', 'Europe/Berlin'], ['BRT', 'São Paulo', 'America/Sao_Paulo'], ['BJT', 'Beijing', 'Asia/Shanghai'], ['SEL', 'Seoul', 'Asia/Seoul'], ['SYD', 'Sydney', 'Australia/Sydney'], ['AKL', 'Auckland', 'Pacific/Auckland']];
+    const sydOff = off('Australia/Sydney', t);
+    const togglePin = (code) => (e) => { if (e && e.stopPropagation) e.stopPropagation(); const cur = this.state.wcPinned || ['GMT', 'CET', 'BJT', 'SYD'];
+      if (cur.includes(code)) { if (code === 'SYD') return this.flash('Sydney is your time zone and stays pinned'); this.setState({ wcPinned: cur.filter((x) => x !== code) }); }
+      else if (cur.length >= 5) this.flash('Up to 5 clocks in the top bar — unpin one first');
+      else this.setState({ wcPinned: [...cur, code] }); };
+    const sorted = C.map((c) => ({ c, o: off(c[2], t) })).sort((a, b) => a.o - b.o);
+    const cities = sorted.map(({ c, o }, i) => { const me = c[0] === 'SYD'; const on = sel === c[0]; const pin = pinned.includes(c[0]);
+      const lh = (uh(t) + o + 24) % 24; const st = lh >= 9 && lh < 18 ? ['Office hours', 'rgba(0,185,179,0.16)', '#5FE0DA'] : (lh >= 7 && lh < 9) || (lh >= 18 && lh < 22) ? ['Off hours', 'rgba(242,129,73,0.16)', '#F7A97F'] : ['Night', 'rgba(163,173,179,0.14)', '#A3ADB3'];
+      const d = o - sydOff;
+      return { code: c[0], name: c[1] + (me ? ' · You' : ''), left: pct(o), time: hm(c[2], t), date: new Intl.DateTimeFormat('en-GB', { timeZone: c[2], weekday: 'short', day: '2-digit', month: 'short' }).format(t),
+        gmt: 'GMT' + (o >= 0 ? '+' : '−') + Math.abs(o), status: st[0], stBg: st[1], stFg: st[2], diff: me ? 'Your time' : (d === 0 ? 'Same as Sydney' : (d > 0 ? '+' : '−') + Math.abs(d) + 'h vs Sydney'),
+        pick: () => this.setState({ wcSel: c[0] }), pin: togglePin(c[0]), pinIcon: pin ? '★' : '☆', pinFg: pin ? '#FFD24A' : '#728089', pinTitle: pin ? 'Unpin from top bar' : 'Pin to top bar',
+        dot: me ? '#00B955' : '#fff', ring: on ? (me ? '#99FFC8' : '#408FFF') : (me ? '#007A39' : '#4D5A62'), size: on ? '18px' : '13px', glow: on ? '0 0 0 4px rgba(255,255,255,0.18)' : 'none',
+        line: on ? (me ? '#00B955' : 'rgba(255,255,255,0.6)') : 'rgba(255,255,255,0.14)',
+        lblTop: i % 2 ? '18px' : '0px', lblBd: on ? (me ? '#00B955' : '#408FFF') : '#3A464D', lblBg: on ? (me ? 'rgba(0,185,179,0.0)' : 'rgba(64,143,255,0.12)') : '#121921', lblFg: on ? '#fff' : '#A3ADB3',
+        cardBg: on ? '#1A222B' : '#121921', cardBd: on ? (me ? '#00B955' : '#408FFF') : '#1A222B' }; });
+    const ticks = []; for (let o = -12; o <= 12; o += 2) { const lh = Math.floor((uh(t) + o + 24) % 24); ticks.push({ left: pct(o), off: o === 0 ? 'GMT' : (o > 0 ? '+' : '−') + Math.abs(o), hr: String(lh).padStart(2, '0'), fg: lh >= 9 && lh < 18 ? '#fff' : '#728089' }); }
+    // meeting planner, in Sydney hours
+    const pinOffs = C.filter((c) => pinned.includes(c[0])).map((c) => [c[0], off(c[2], nowD)]);
+    const sydNow = off('Australia/Sydney', nowD); const curSyd = Math.floor((uh(nowD) + sydNow + 24) % 24); const planSyd = Math.floor((uh(t) + sydOff + 24) % 24);
+    const counts = []; for (let h = 0; h < 24; h++) { const inOffice = pinOffs.filter(([, o]) => { const lh = ((h - sydNow + o) % 24 + 24) % 24; return lh >= 9 && lh < 18; }).map((x) => x[0]); counts.push(inOffice); }
+    const max = Math.max(...counts.map((x) => x.length)); const n = pinOffs.length;
+    const hours = counts.map((list, h) => { const k = list.length; const isPlan = h === planSyd; const isNow = h === curSyd;
+      const bg = k === 0 ? '#1A222B' : k === n ? '#00B955' : k >= Math.ceil(n * 0.75) ? '#007A39' : k >= Math.ceil(n / 2) ? '#0E4D2E' : '#16332A';
+      return { lbl: h % 3 === 0 ? String(h).padStart(2, '0') : '', lblFg: isPlan ? '#fff' : '#728089', bg, bd: isPlan ? '#fff' : isNow ? '#FFD24A' : 'transparent', title: String(h).padStart(2, '0') + ':00 Sydney · ' + k + ' of ' + n + ' in office hours' + (k ? ' (' + list.join(', ') + ')' : ''),
+        go: () => { let d = h - curSyd; if (d > 12) d -= 24; if (d < -12) d += 24; this.setState({ wcShift: d, wcSel: this.state.wcSel || 'SYD' }); } }; });
+    const bestH = counts.map((l, h) => [l.length, h]).filter((x) => x[0] === max && max > 0).map((x) => x[1]);
+    let best = 'No shared office hours between the pinned cities.';
+    if (bestH.length) { const runs = []; bestH.forEach((h) => { const r = runs[runs.length - 1]; if (r && r[1] === h - 1) r[1] = h; else runs.push([h, h]); }); if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 23) { const last = runs.pop(); runs[0] = [last[0], runs[0][1]]; }
+      best = 'Best overlap: ' + runs.slice(0, 3).map((r) => String(r[0]).padStart(2, '0') + ':00–' + String((r[1] + 1) % 24).padStart(2, '0') + ':00').join(', ') + ' Sydney · ' + max + ' of ' + n + ' pinned cities in office hours'; }
+    // compact pill (always live time)
+    const pins = C.filter((c) => pinned.includes(c[0])).map((c) => ({ c, o: off(c[2], nowD) })).sort((a, b) => a.o - b.o).map(({ c, o }) => { const me = c[0] === 'SYD';
+      return { code: c[0], time: hm(c[2], nowD), left: pct(o), dot: me ? '#00B955' : '#fff', ring: me ? '#007A39' : '#4D5A62', lab: me ? '#007A39' : '#728089', chipBg: me ? '#F2FFF8' : 'transparent' }; });
+    const open = !!s.wcOpen; const pad = (x) => String(x).padStart(2, '0');
+    const step = (d) => () => { let v = (this.state.wcShift || 0) + d; if (v > 23) v = 23; if (v < -23) v = -23; this.setState({ wcShift: v }); };
+    return { open, openStr: open ? 'true' : 'false', toggle: () => this.setState({ wcOpen: !this.state.wcOpen }), close: () => this.setState({ wcOpen: false, wcShift: 0 }),
+      pillBd: open ? '#00B955' : '#E8EBED', pillBg: open ? '#FAFAFA' : '#fff', chev: open ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      miniGrad: grad(nowD), miniSun: pct(wrap(12 - uh(nowD))), pins, title: 'World clock · click to expand',
+      bigBg: 'repeating-linear-gradient(90deg, rgba(255,255,255,0.07) 0 1px, transparent 1px 4%), ' + grad(t), sun: pct(wrap(12 - uh(t))), moon: pct(wrap(-uh(t))),
+      utc: pad(t.getUTCHours()) + ':' + pad(t.getUTCMinutes()), cities, ticks, hours, best,
+      planning: shift !== 0, shiftLabel: (shift > 0 ? '+' : '−') + Math.abs(shift) + 'h from now',
+      minus: step(-1), plus: step(1), reset: () => this.setState({ wcShift: 0 }),
+      nowBd: shift ? '#00B955' : '#3A464D', nowBg: shift ? '#00B955' : '#1A222B', nowFg: shift ? '#2C393E' : '#728089' };
+  }
+  renderVals() {
+    const s = this.state;
+    const ST = ['Todo', 'In Progress', 'Review', 'Final Approval', 'Done'];
+    const T = { 'Todo': ['#F6F7F8', '#CDD2D5', '#4D5A62', '#A3ADB3'], 'In Progress': ['#EEF5FF', '#B3D1FF', '#1F5FCC', '#408FFF'], 'Review': ['#FFF3EC', '#F9C3A6', '#B4501C', '#F28149'], 'Final Approval': ['#E8EBED', '#A3ADB3', '#2C393E', '#2C393E'], 'Adjust': ['#FDF1F1', '#F0B4B4', '#B23A3A', '#D85050'], 'Done': ['#F2FFF8', '#99FFC8', '#007A39', '#00B955'] };
+    const today = Date.UTC(2026, 11, 9);
+    const pri = (x) => {
+      if (x.st === 'Done' || x.due === '—') return ['—', '#fff', '#E8EBED', '#A3ADB3'];
+      const p = x.due.split('-'); const D = Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - today) / 864e5);
+      if (D < 0) return ['Overdue', '#FDF1F1', '#F0B4B4', '#B23A3A'];
+      if (D <= 2) return ['High (D-2)', '#FFF3EC', '#F28149', '#B4501C'];
+      if (D <= 5) return ['Medium (D-5)', '#F6F7F8', '#A3ADB3', '#3A464D'];
+      return ['Low (D>5)', '#F2FFF8', '#99FFC8', '#007A39'];
+    };
+    const short = (n) => { const w = n.split(' '); return w.length > 2 && n.indexOf('(') < 0 ? w[0] + ' ' + w[w.length - 1][0] + '.' : n; };
+    const fmt = (d) => { if (!d || d === '—') return '—'; const m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; const p = d.split('-'); return m[+p[1] - 1] + ' ' + (+p[2]); };
+    const ini = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    const vis = s.items.filter((x) => s.board === 'all' || x.bd === s.board);
+    const open = (x) => () => this.setState({ openId: x.id, popId: null });
+    const cols = ST.map((n) => {
+      const its = vis.filter((x) => x.st === n);
+      const hints = { 'Review': 'Content / UI review', 'Final Approval': 'Compliance sign-off' };
+      return {
+        name: n, dot: T[n][3], bg: s.drag != null ? '#EEF4FF' : '#F6F7F8', count: its.length, hint: hints[n] || '', hasHint: !!hints[n],
+        over: (e) => e.preventDefault(), drop: (e) => { e.preventDefault(); const st = this.state; const x = st.items.find((y) => y.id === st.drag); this.setState({ drag: null }); if (x) this.setStatus(x, n); },
+        cards: its.map((x) => {
+          const pr = pri(x);
+          const appr = x.appr ? Object.keys(x.appr).map((k) => { const ok = x.appr[k] === 'ok'; return { t: k + (ok ? ' ✓' : ' · changes'), bg: ok ? '#F6FFED' : '#FDF1F1', bd: ok ? '#B7EB8F' : '#F0B4B4', fg: ok ? '#389E0D' : '#B23A3A' }; }) : [];
+          const openCk = x.check.filter((c) => !c.done).length;
+          if (openCk && x.st !== 'Done') appr.push({ t: openCk + (x.type === 'Request' ? ' subitems open' : ' change requests open'), bg: '#FDF1F1', bd: '#F0B4B4', fg: '#B23A3A' });
+          return { key: x.key || '', hasKey: !!x.key, footer: x.key ? '' : x.related, showDesc: !!x.desc && x.desc !== x.name, name: x.name, type: x.type.toUpperCase(), desc: x.desc, related: x.related, owner: x.owner.split(' ')[0], ini: ini(x.owner), pri: pr[0], prBg: pr[1], prBd: pr[2], prFg: pr[3], appr, open: open(x), drag: () => this.setState({ drag: x.id }) };
+        })
+      };
+    });
+    const MN = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const gKey = (x) => x.grp ? 'g:' + x.grp : (x.due && x.due !== '—' ? 'm:' + x.due.slice(0, 7) : 'z:none');
+    const gName = (k) => k[0] === 'g' ? k.slice(2) : k[0] === 'm' ? MN[+k.slice(7, 9) - 1] + ' ' + k.slice(2, 6) : 'No due date';
+    const GCOL = ['#00B955', '#2C393E', '#408FFF', '#F28149', '#728089'];
+    const keys = []; vis.forEach((x) => { const k = gKey(x); if (keys.indexOf(k) < 0) keys.push(k); });
+    keys.sort((p, q) => (p[0] === q[0] ? (p[0] === 'm' ? (p < q ? 1 : -1) : 0) : (p[0] === 'g' ? -1 : q[0] === 'g' ? 1 : p[0] === 'z' ? 1 : -1)));
+    const G = keys.map((k, i) => ({ id: k, name: gName(k), color: GCOL[i % GCOL.length] }));
+    const groups = G.map((g) => {
+      const its = vis.filter((x) => gKey(x) === g.id); const isOpen = !s.closed[g.id];
+      const cnt = {}; its.forEach((x) => { cnt[x.st] = (cnt[x.st] || 0) + 1; });
+      return {
+        ...g, open: isOpen, arrow: isOpen ? '▾' : '▸', count: its.length + ' tasks',
+        toggle: () => this.setState({ closed: { ...s.closed, [g.id]: isOpen } }),
+        bar: ST.filter((k) => cnt[k]).map((k) => ({ w: (cnt[k] / (its.length || 1) * 100) + '%', c: T[k][3] })),
+        summary: ST.filter((k) => cnt[k]).map((k) => k + ' ' + cnt[k]).join(' · '),
+        rows: its.map((x) => {
+          const pr = pri(x);
+          return {
+            key: x.key || '', name: x.name, type: x.type, related: x.bd.split('/')[1] + (x.related !== x.bd.split('/')[1] ? ' · ' + x.related : ''), owner: short(x.owner), approver: x.approver.split(', ').map(short).join(', '),
+            status: x.st, sBg: T[x.st][0], sBd: T[x.st][1], sFg: T[x.st][2], sOpen: s.popId === x.id, sMenu: () => this.setState({ popId: x.id }),
+            labels: ST.map((k) => ({ name: k, dot: T[k][3], pick: () => this.setStatus(x, k) })),
+            pri: pr[0], prBg: pr[1], prBd: pr[2], prFg: pr[3], due: fmt(x.due), post: fmt(x.post), dueFg: pr[0] === 'Overdue' ? '#B23A3A' : '#2C393E',
+            cm: x.comments.length + ' comments' + (x.check.length ? ' · ' + x.check.filter((c) => !c.done).length + ' change requests open' : ''), open: open(x), rowBg: s.openId === x.id ? '#F2FFF8' : '#fff'
+          };
+        })
+      };
+    });
+    const cur = s.items.find((x) => x.id === s.openId);
+    let d = { moves: [], check: [], timeline: [], comments: [] };
+    if (cur) {
+      const pr = pri(cur);
+      d = {
+        name: cur.name, type: cur.type, relType: cur.type === 'Request' ? 'REQUEST' : 'CAMPAIGN', space: cur.bd.replace('global/', 'ZM GLOBAL / ').replace('latam/', 'ZM LATAM / ').replace('korea/', 'ZM KOREA / ').replace('biid/', 'BIID Markets / ').replace('anz/', 'ZM ANZ / '), related: cur.related, owner: cur.owner, approver: cur.approver,
+        due: cur.due, pri: pr[0], dueFg: pr[0] === 'Overdue' ? '#B23A3A' : '#2C393E', post: cur.post, link: cur.link, desc: cur.desc,
+        setLink: (e) => { const v = e.target.value; this.upd(cur.id, (y) => ({ ...y, link: v })); },
+        status: cur.st, sBg: T[cur.st][0], sBd: T[cur.st][1], sFg: T[cur.st][2],
+        moves: ST.filter((k) => k !== cur.st).map((k) => ({ name: k, bg: T[k][0], bd: T[k][1], fg: T[k][2], pick: () => this.setStatus(cur, k) })),
+        check: cur.check.map((c, i) => ({ ...c, fg: c.done ? '#A3ADB3' : '#2C393E', toggle: () => this.upd(cur.id, (y) => ({ ...y, check: y.check.map((cc, j) => (j === i ? { ...cc, done: !cc.done } : cc)) })) })),
+        hasCheck: cur.check.length > 0, checkDone: cur.check.filter((c) => c.done).length + ' / ' + cur.check.length + ' resolved',
+        timeline: cur.timeline.slice().reverse(), comments: cur.comments, extra: cur.extra || [], descLines: (cur.desc || '').split('\n').map((raw) => {
+          let t = raw, fw = 400, fs = '13px', pl = '0', bullet = '', td = 'none', it = 'normal', fg = '#2C393E';
+          if (/^###\s/.test(t)) { t = t.replace(/^###\s/, ''); fw = 700; fs = '14px'; }
+          let m;
+          if ((m = t.match(/^- \[( |x)\] /))) { bullet = m[1] === 'x' ? '☑ ' : '☐ '; t = t.slice(m[0].length); pl = '4px'; }
+          else if (/^- /.test(t)) { bullet = '• '; t = t.slice(2); pl = '6px'; }
+          else if ((m = t.match(/^(\d+)\. /))) { bullet = m[1] + '. '; t = t.slice(m[0].length); pl = '6px'; }
+          if (/^\*\*.*\*\*$/.test(t)) { t = t.slice(2, -2); fw = 700; }
+          else if (/^~~.*~~$/.test(t)) { t = t.slice(2, -2); td = 'line-through'; }
+          else if (/^<u>.*<\/u>$/.test(t)) { t = t.slice(3, -4); td = 'underline'; }
+          else if (/^\*[^*].*\*$/.test(t)) { t = t.slice(1, -1); it = 'italic'; }
+          t = t.replace(/\*\*(.+?)\*\*/g, '$1').replace(/\[(.+?)\]\((.+?)\)/g, '$1 ($2)');
+          if (/@\S/.test(t)) fg = '#2C393E';
+          return { t, fw, fs, pl, bullet, td, it, fg };
+        })
+      };
+    }
+    // ---- workspace tree ----
+    const FOLDERS = s.folders;
+    const cntOpen = (key) => s.items.filter((x) => x.bd === key && x.st !== 'Done').length;
+    const cntOd = (key) => s.items.filter((x) => x.bd === key && x.st !== 'Done' && pri(x)[0] === 'Overdue').length;
+    const goBoard = (key, v) => () => { const nv = v || (s.view === 'home' || s.view === 'req' ? (s.lastTaskView || 'list') : s.view); this.setState({ board: key, view: nv, lastTaskView: nv, popId: null }); };
+    const SECS = ['Intake', 'Campaigns', 'Social', 'Email & CRM', 'Paid & Partners', 'Web', 'Compliance', 'Other'];
+    const secOf = (b, tpl) => { const n = b.toLowerCase();
+      if (/request|demand|intake|clients communications/.test(n)) return 'Intake';
+      if (/compliance|review/.test(n)) return 'Compliance';
+      if (/website management/.test(n)) return 'Intake';
+      if (/campaign|event|webinar|course|launch/.test(n)) return 'Campaigns';
+      if (/instagram boost|ads|boost|influencer|affiliate|ib /.test(n)) return 'Paid & Partners';
+      if (/instagram|youtube|linkedin|tiktok|facebook|social|x ·/.test(n)) return 'Social';
+      if (/email|e-mail|notification|sms|push|crm/.test(n)) return 'Email & CRM';
+      if (/website|site|seo|landing/.test(n)) return 'Web';
+      return tpl === 'request' ? 'Intake' : tpl === 'review' ? 'Compliance' : 'Other'; };
+    const tree = FOLDERS.map((f) => {
+      const op = !s.fclosed[f.id];
+      return { name: f.name, open: op, arrow: op ? '▾' : '▸', add: () => this.setState({ nb: { folder: f.id, name: '', tpl: 'content', newFolder: '' } }), toggle: () => this.setState({ fclosed: { ...s.fclosed, [f.id]: op } }),
+        sections: SECS.map((sec) => ({ label: sec, boards: f.boards.filter((b) => secOf(b, f.tpl && f.tpl[b]) === sec).map((b) => { const key = f.id + '/' + b; const on = s.board === key; const n = s.items.filter((x) => x.bd === key && x.st !== 'Done').length;
+          return { name: b, count: n ? String(n) : '', go: goBoard(key), bg: on ? '#F2FFF8' : 'transparent', fg: on ? '#007A39' : '#2C393E', fw: on ? 600 : 400 }; }) })).filter((g) => g.boards.length) };
+    });
+    const bParts = s.board === 'all' ? null : s.board.split('/');
+    const folderName = bParts ? FOLDERS.find((f) => f.id === bParts[0]).name : 'Marketing';
+    const recentKeys = ['global/Clients Communications', 'global/Instagram · EN', 'global/Website Management', 'latam/Email Marketing · PT', 'anz/Meta Ads', 'global/Team Requests'];
+    const whenMap = { 'global/Clients Communications': 'Today', 'global/Instagram · EN': 'Today', 'global/Website Management': 'Yesterday', 'latam/Email Marketing · PT': 'Yesterday', 'anz/Meta Ads': 'Dec 8', 'global/Team Requests': 'Dec 8' };
+    const recents = recentKeys.map((k) => { const p = k.split('/'); const od = cntOd(k); return { name: p[1], folder: FOLDERS.find((f) => f.id === p[0]).name, open: cntOpen(k), od, odBg: od ? '#FDF1F1' : '#FAFAFA', odBd: od ? '#F0B4B4' : '#CDD2D5', odFg: od ? '#B23A3A' : '#4D5A62', when: whenMap[k], go: goBoard(k, 'list') }; });
+    const folderCards = FOLDERS.map((f) => ({ add: () => this.setState({ nb: { folder: f.id, name: '', tpl: 'content', newFolder: '' } }), name: f.name, meta: (f.desc ? f.desc + ' · ' : '') + f.boards.length + (f.boards.length === 1 ? ' board · ' : ' boards · ') + s.items.filter((x) => x.bd.indexOf(f.id + '/') === 0 && x.st !== 'Done').length + ' open',
+      boards: f.boards.map((b) => { const k = f.id + '/' + b; const n = s.items.filter((x) => x.bd === k).length; return { name: b, count: n ? n + (n === 1 ? ' task' : ' tasks') : '—', go: goBoard(k, 'board') }; }) }));
+    const homeTabs = [['recents', 'Recents'], ['boards', 'Boards'], ['members', 'Members'], ['perm', 'Permissions']].map((t) => ({ label: t[1], go: () => this.setState({ homeTab: t[0] }), fg: s.homeTab === t[0] ? '#007A39' : '#3A464D', bd: s.homeTab === t[0] ? '#00B955' : 'transparent' }));
+    // ---- new board ----
+    const TPLS = [['content', 'Content calendar', 'Monthly groups · post date · approvals'], ['request', 'Requests', 'Intake · subitems'], ['review', 'Review / Compliance', 'Multi-market approval · change requests'], ['blank', 'Blank', 'Basic fields only']];
+    const setNb = (k) => (e) => this.setState({ nb: { ...this.state.nb, [k]: e.target.value } });
+    const nb = s.nb ? { ...s.nb, isNewFolder: s.nb.folder === '__new', opts: FOLDERS.map((f) => ({ id: f.id, name: f.name })),
+      setFolder: setNb('folder'), setName: setNb('name'), setNewFolder: setNb('newFolder'),
+      tpls: TPLS.map((t) => ({ name: t[1], desc: t[2], pick: () => this.setState({ nb: { ...this.state.nb, tpl: t[0] } }), bd: s.nb.tpl === t[0] ? '#00B955' : '#CDD2D5', bg: s.nb.tpl === t[0] ? '#F2FFF8' : '#fff' })) } : { opts: [], tpls: [] };
+    // ---- create task form ----
+    const CF_TYPES = { Content: { guide: 'Required: the business goal, target audience and where / when this will be published (max 100 words).', ph: 'e.g. ZMB-PT-BRASIL-EMAIL-09_Panorama-Semanal', tpl: [['objective', 'Objective', 'e.g. Gerar conexão'], ['format', 'Format', 'DOCx / PNG / MP4'], ['landing', 'Landing page / link', 'https://', 1], ['vars', 'Variables', '{first_name}, {account_id}  or NA'], ['copy', 'Copy doc', 'Google Doc / SharePoint'], ['folder', 'Asset folder', 'Drive folder']] },
+      Review: { guide: 'Required: what to review (assets / sections), which markets and regulators, and when feedback is needed.', ph: 'e.g. ZERO_Markets_Meta_Jan_Compliance_Copy_AU_NZ', tpl: [['material', 'Material to review', 'SharePoint / Drive', 1], ['sections', 'Scope per market', 'AU = Section 1 · NZ = Section 2', 1], ['checklist', 'Compliance checklist', 'Meta Ads compliance checklist (incl. disclaimers)', 1]] },
+      Request: { guide: 'Required: background, purpose and where it will be used; list each deliverable size / version.', ph: 'e.g. FSC-ES-LATAM_socials_IB_assets', tpl: [['team', 'Requester team', 'FSC · LATAM'], ['asset', 'Asset type', 'Social static / Banner / Video'], ['deliverables', 'Deliverables (comma-separated → subitems)', '1080x1080, 1080x1920', 1], ['refs', 'References', 'https://', 1]] },
+      Boost: { guide: 'Required: objective, budget, period and audience. Flag sensitive content (single stocks, short selling, etc.).', ph: 'e.g. Instagram_Boost_1215 Reel-…', tpl: [['objective', 'Boost objective', 'Profile visits'], ['budget', 'Budget / day (USD)', '10'], ['period', 'Boost period', '7 days'], ['link', 'Content link', 'https://www.instagram.com/…'], ['audience', 'Target audience', 'Traders interested in…', 1]] },
+      General: { guide: 'Required: what needs to be done, why, and by when.', ph: 'Task name', tpl: [] } };
+    const cf = s.cf || {};
+    const cfT = CF_TYPES[cf.type || 'Content'];
+    const setCf = (k) => (e) => this.setState({ cf: { ...this.state.cf, [k]: e.target.value }, cfErr: '' });
+    const cfSet = {}; ['name', 'desc', 'board', 'related', 'channel', 'regulator', 'bline', 'owner', 'start', 'due', 'post', 'labels'].forEach((k) => { cfSet[k] = setCf(k); });
+    const cfTypes = Object.keys(CF_TYPES).map((k) => { const on = cf.type === k; return { label: k, pick: () => this.setState({ cf: { ...this.state.cf, type: k } }), bd: on ? '#00B955' : '#CDD2D5', bg: on ? '#2C393E' : '#fff', fg: on ? '#FFFFFF' : '#2C393E', fw: on ? 600 : 400 }; });
+    const cfTpl = cfT.tpl.map((x) => ({ label: x[1], ph: x[2], span: x[3] ? 'span 2' : 'auto', val: (cf.f || {})[x[0]] || '', set: (e) => this.setState({ cf: { ...this.state.cf, f: { ...(this.state.cf.f || {}), [x[0]]: e.target.value } } }) }));
+    const LANGS = ['EN', 'PT', 'ES', 'KR', 'ZH'];
+    const cfLangs = LANGS.map((l) => { const on = (cf.langs || []).indexOf(l) >= 0; return { label: l, toggle: () => { const cur = this.state.cf.langs || []; this.setState({ cf: { ...this.state.cf, langs: on ? cur.filter((x) => x !== l) : [...cur, l] } }); }, bd: on ? '#00B955' : '#CDD2D5', bg: on ? '#F2FFF8' : '#fff', fg: on ? '#007A39' : '#3A464D' }; });
+    const APPR = ['Stephanie Marin', 'Eric (AU)', 'Yolanda Liu (NZ)', 'Nikki Wang'];
+    const cfAppr = APPR.map((a) => { const on = (cf.approvers || []).indexOf(a) >= 0; return { label: a, toggle: () => { const cur = this.state.cf.approvers || []; this.setState({ cf: { ...this.state.cf, approvers: on ? cur.filter((x) => x !== a) : [...cur, a] } }); }, bd: on ? '#00B955' : '#CDD2D5', bg: on ? '#F2FFF8' : '#fff', fg: on ? '#007A39' : '#3A464D' }; });
+    const cfAttachOpts = ['Yes', 'No'].map((v) => { const on = cf.attach === v; return { label: v, pick: () => this.setState({ cf: { ...this.state.cf, attach: v } }), bd: on ? '#00B955' : '#CDD2D5', bg: on ? '#F2FFF8' : '#fff', fg: on ? '#007A39' : '#3A464D' }; });
+    const cfBoards = []; s.folders.forEach((f) => f.boards.forEach((b) => cfBoards.push({ v: f.id + '/' + b, l: f.name.replace(/ \(.*\)/, '') + ' / ' + b })));
+    const cfPriR = cf.due ? pri({ st: 'Todo', due: cf.due }) : ['—', '#fff', '#CDD2D5', '#A3ADB3'];
+    const lang0 = (cf.langs || ['EN'])[0] || 'EN';
+    const chanCode = { Email: 'EMAIL', Instagram: 'IG', YouTube: 'YT', LinkedIn: 'LI', Website: 'SITE', 'Portal Notification': 'NOTI', SMS: 'SMS', 'Meta Ads': 'META' }[cf.channel || 'Email'];
+    const mkt = (cf.board || '').indexOf('latam/') === 0 ? 'LATAM' : (cf.board || '').indexOf('biid/') === 0 ? 'BIID' : (cf.board || '').indexOf('anz/') === 0 ? 'ANZ' : (cf.board || '').indexOf('korea/') === 0 ? 'KOREA' : 'GLOBAL';
+    const cfAuto = 'ZM-' + lang0 + '-' + mkt + '-' + chanCode + '-' + String(s.nextId).slice(-2) + '_' + ((cf.f || {}).objective || 'Title').replace(/\s+/g, '-');
+    const descLen = (cf.desc || '').trim().length;
+    const wrapSel = (before, after, linePrefix) => () => {
+      const ta = document.querySelector('[data-desc]'); if (!ta) return;
+      const v = ta.value, a = ta.selectionStart, b = ta.selectionEnd, sel = v.slice(a, b);
+      let ins; if (linePrefix) ins = (sel || '').split('\n').map((l, i) => (typeof linePrefix === 'function' ? linePrefix(i) : linePrefix) + l).join('\n'); else ins = before + (sel || '') + after;
+      const nv = v.slice(0, a) + ins + v.slice(b);
+      this.setState({ cf: { ...this.state.cf, desc: nv } });
+      setTimeout(() => { const t2 = document.querySelector('[data-desc]'); if (t2) { t2.focus(); const pos = a + ins.length - (linePrefix ? 0 : after.length); t2.setSelectionRange(pos, pos); } }, 30);
+    };
+    const tools = [['B', 'Bold', wrapSel('**', '**'), 700], ['I', 'Italic', wrapSel('*', '*'), 400, 'italic'], ['U', 'Underline', wrapSel('<u>', '</u>'), 400, 'normal', 'underline'], ['S', 'Strikethrough', wrapSel('~~', '~~'), 400, 'normal', 'line-through'], ['H', 'Heading', wrapSel('', '', '### '), 700], ['• List', 'Bulleted list', wrapSel('', '', '- ')], ['1. List', 'Numbered list', wrapSel('', '', (i) => (i + 1) + '. ')], ['☐ Check', 'Checklist', wrapSel('', '', '- [ ] ')], ['Link', 'Insert link', wrapSel('[', '](https://)')], ['@', 'Mention', wrapSel('@', '')], ['Table', 'Insert table', wrapSel('\n| Field | Value |\n| --- | --- |\n| ', ' |  |\n')]].map((t) => ({ label: t[0], title: t[1], run: t[2], fw: t[3] || 500, fs: t[4] || 'normal', td: t[5] || 'none' }));
+    const isTasks = s.view === 'board' || s.view === 'list' || s.view === 'cal';
+    const navItems = [['home', 'Overview', false], ['tasks', 'Tasks', false], ['req', 'Requests', true]].map((m) => { const on = m[0] === 'tasks' ? isTasks : s.view === m[0]; return {
+      label: m[1], newDisp: m[2] ? 'inline' : 'none', bg: on ? '#1A222B' : 'transparent', fg: on ? '#00B955' : '#C5CDD6',
+      go: () => this.setState({ view: m[0] === 'tasks' ? (s.lastTaskView || 'board') : m[0], popId: null })
+    }; });
+    const viewTabs = [['board', 'Board'], ['list', 'List'], ['cal', 'Calendar']].map((t) => ({ label: t[1], go: () => this.setState({ view: t[0], lastTaskView: t[0], popId: null }), fg: s.view === t[0] ? '#2C393E' : '#4D5A62', bd: s.view === t[0] ? '#00B955' : 'transparent', fw: s.view === t[0] ? 700 : 500 }));
+    const bell = s.items.filter((x) => x.st === 'Review' || x.st === 'Final Approval').length;
+    // ---- calendar ----
+    const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const mon = s.calMonth; const field = s.calField;
+    const firstDow = (new Date(Date.UTC(2026, mon - 1, 1)).getUTCDay() + 6) % 7;
+    const nDays = new Date(Date.UTC(2026, mon, 0)).getUTCDate();
+    const pad = (n) => (n < 10 ? '0' : '') + n;
+    const days = [];
+    for (let i = 0; i < firstDow; i++) days.push({ label: '', chips: [], bg: '#FAFAFA', fg: '#A3ADB3', fw: 400, over: (e) => e.preventDefault(), drop: (e) => e.preventDefault() });
+    for (let dd = 1; dd <= nDays; dd++) {
+      const iso = '2026-' + pad(mon) + '-' + pad(dd);
+      const isToday = mon === 12 && dd === 9;
+      const chips = vis.filter((x) => x[field] === iso).map((x) => ({ t: x.name, dot: T[x.st][3], bg: T[x.st][0], bd: T[x.st][1], open: open(x), drag: () => this.setState({ drag: x.id }) }));
+      days.push({ label: isToday ? dd + ' · Today' : String(dd), chips, bg: isToday ? '#F2FFF8' : '#fff', fg: isToday ? '#007A39' : '#2C393E', fw: isToday ? 600 : 400,
+        over: (e) => e.preventDefault(),
+        drop: (e) => { e.preventDefault(); const id = this.state.drag; this.setState({ drag: null }); const x = this.state.items.find((y) => y.id === id); if (!x || x[field] === iso) return;
+          this.upd(id, (y) => ({ ...y, [field]: iso, timeline: [...y.timeline, { t: '2026-12-09', txt: (field === 'post' ? 'Post Date ' : 'Due Date ') + y[field] + ' → ' + iso + ' · Nikki Wang' }] }));
+          this.flash((field === 'post' ? 'Post Date' : 'Due Date') + ' moved to ' + M[mon - 1] + ' ' + dd + ' · notified ' + x.owner); } });
+    }
+    while (days.length % 7) days.push({ label: '', chips: [], bg: '#FAFAFA', fg: '#A3ADB3', fw: 400, over: (e) => e.preventDefault(), drop: (e) => e.preventDefault() });
+    // ---- requests ----
+    const lead = (iso) => { const p = iso.split('-'); const D = Math.round((Date.UTC(+p[0], +p[1] - 1, +p[2]) - today) / 864e5); return D; };
+    const ltTag = (D, done) => done ? ['—', '#fff', '#E8EBED', '#A3ADB3'] : D < 0 ? ['Overdue', '#FDF1F1', '#F0B4B4', '#B23A3A'] : D < 5 ? [D + 'd · urgent', '#FFF3EC', '#F28149', '#B4501C'] : [D + 'd · OK', '#F2FFF8', '#99FFC8', '#007A39'];
+    const RS = { 'New': ['#EEF5FF', '#B3D1FF', '#1F5FCC'], 'Accepted': ['#E8EBED', '#A3ADB3', '#2C393E'], 'Done': ['#F2FFF8', '#99FFC8', '#007A39'], 'Declined': ['#F6F7F8', '#CDD2D5', '#4D5A62'] };
+    const reqList = s.requests.filter((r) => s.reqTab === 'all' || r.status === 'New');
+    const reqRows = reqList.map((r) => {
+      const lt = ltTag(lead(r.needed), r.status === 'Done' || r.status === 'Declined');
+      const task = r.taskId ? s.items.find((x) => x.id === r.taskId) : null;
+      return { name: r.name, meta: 'by ' + r.by + ' · ' + r.at, team: r.team, asset: r.asset, subs: r.subs.length ? r.subs.length + ' subitems: ' + r.subs.join(', ') : '—', needed: fmt(r.needed),
+        lt: lt[0], ltBg: lt[1], ltBd: lt[2], ltFg: lt[3], status: task ? 'Accepted · ' + task.st : r.status, sBg: RS[r.status][0], sBd: RS[r.status][1], sFg: RS[r.status][2],
+        isNew: r.status === 'New', hasTask: !!task,
+        accept: () => this.setState({ assignId: r.id, asgOwner: 'Nikki Wang', asgApprover: r.team === 'Global' ? 'Nikki Wang' : 'Nikki Wang' }),
+        decline: () => { this.setState({ requests: s.requests.map((q) => (q.id === r.id ? { ...q, status: 'Declined' } : q)) }); this.flash('Declined · requester notified: ' + r.by, true); },
+        openTask: () => task && this.setState({ openId: task.id }) };
+    });
+    const prefix = { 'FSC · LATAM': 'FSC-ES-LATAM_', 'IFs / Lives Assets': 'FSC-ES-LATAM_', 'Global': 'ZM-GLOBAL_', 'AU / NZ': 'ZM-ANZ_' };
+    const rfAuto = prefix[s.rf.team] + (s.rf.title.trim() ? s.rf.title.trim().replace(/\s+/g, '_') : '[title]');
+    const rfLt = ltTag(lead(s.rf.needed || '2026-12-09'), false);
+    const setRf = (k) => (e) => this.setState({ rf: { ...this.state.rf, [k]: e.target.value } });
+    const rf = { ...s.rf, auto: rfAuto, lt: rfLt[0], ltBg: rfLt[1], ltBd: rfLt[2], ltFg: rfLt[3], setTeam: setRf('team'), setAsset: setRf('asset'), setTitle: setRf('title'), setSubs: setRf('subs'), setNeeded: setRf('needed'), setBrief: setRf('brief') };
+    const asgReq = s.requests.find((r) => r.id === s.assignId);
+    const peopleOpts = ['Nikki Wang', 'Vinicius Marcelino Torres', 'Christine Hong', 'Stephanie Marin'];
+    const asg = asgReq ? { name: asgReq.name, meta: asgReq.team + ' · ' + asgReq.asset + ' · needed ' + fmt(asgReq.needed), due: asgReq.needed, owner: s.asgOwner, approver: s.asgApprover,
+      setOwner: (e) => this.setState({ asgOwner: e.target.value }), setApprover: (e) => this.setState({ asgApprover: e.target.value }) } : {};
+    return {
+      isCal: s.view === 'cal', isReq: s.view === 'req', dows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], days, calTitle: M[mon - 1] + ' 2026',
+      calPrev: () => this.setState({ calMonth: Math.max(6, mon - 1) }), calNext: () => this.setState({ calMonth: Math.min(12, mon + 1) }),
+      calPost: () => this.setState({ calField: 'post' }), calDue: () => this.setState({ calField: 'due' }),
+      calPostBg: field === 'post' ? '#2C393E' : '#fff', calPostFg: field === 'post' ? '#fff' : '#2C393E', calDueBg: field === 'due' ? '#2C393E' : '#fff', calDueFg: field === 'due' ? '#fff' : '#2C393E',
+      reqRows, reqEmpty: reqRows.length === 0, reqNewCount: s.requests.filter((r) => r.status === 'New').length,
+      reqTabNew: () => this.setState({ reqTab: 'new' }), reqTabAll: () => this.setState({ reqTab: 'all' }),
+      reqNewFg: s.reqTab === 'new' ? '#007A39' : '#3A464D', reqNewBd: s.reqTab === 'new' ? '#007A39' : 'transparent', reqAllFg: s.reqTab === 'all' ? '#007A39' : '#3A464D', reqAllBd: s.reqTab === 'all' ? '#007A39' : 'transparent',
+      reqForm: s.reqForm, rf, openReqForm: () => this.setState({ reqForm: true }), closeReqForm: () => this.setState({ reqForm: false }),
+      submitReq: () => {
+        if (!s.rf.title.trim()) { this.flash('Please enter a title', true); return; }
+        const subs = s.rf.subs.split('\n').map((l) => l.trim()).filter(Boolean);
+        const r = { id: s.nextId, team: s.rf.team, name: rfAuto, asset: s.rf.asset, subs, needed: s.rf.needed, status: 'New', by: 'Nikki Wang', at: 'Dec 9', brief: s.rf.brief };
+        this.setState({ requests: [r, ...s.requests], nextId: s.nextId + 1, reqForm: false, reqTab: 'new', rf: { ...s.rf, title: '', subs: '', brief: '' } });
+        this.flash('Request submitted · content lead notified');
+      },
+      assignOpen: !!asgReq, asg, peopleOpts, closeAssign: () => this.setState({ assignId: null }),
+      doAssign: () => {
+        const r = asgReq; if (!r) return;
+        const g = r.needed < '2026-12-01' ? 'nov' : 'dec';
+        const desc = (r.brief ? r.brief + '\n' : '') + (r.subs.length ? 'Deliverables:\n' + r.subs.map((x) => '- ' + x).join('\n') : 'Deliverables: —');
+        const n = { id: s.nextId, g, sp: 'latam', bd: 'global/Team Requests', type: 'Request', name: r.name, related: r.team, owner: s.asgOwner, approver: s.asgApprover, st: 'Todo', due: r.needed, post: '—', link: '', desc,
+          check: r.subs.map((x) => ({ tag: 'Subitem', t: x, done: false })), comments: [], timeline: [{ t: '2026-12-09', txt: 'Created from request · ' + r.by }, { t: '2026-12-09', txt: 'Assigned to ' + s.asgOwner + ' · Nikki Wang' }] };
+        this.setState({ items: [...s.items, n], nextId: s.nextId + 1, assignId: null, requests: s.requests.map((q) => (q.id === r.id ? { ...q, status: 'Accepted', taskId: n.id } : q)) });
+        this.flash('Converted to a task · notified ' + s.asgOwner + ' and the requester');
+      },
+      nbOpen: !!s.nb, nb, nbClose: () => this.setState({ nb: null }),
+      newBoardAny: () => this.setState({ nb: { folder: s.board !== 'all' ? s.board.split('/')[0] : 'global', name: '', tpl: 'content', newFolder: '' } }),
+      newFolder: () => this.setState({ nb: { folder: '__new', name: '', tpl: 'content', newFolder: '' } }),
+      nbCreate: () => {
+        const n = this.state.nb; const name = n.name.trim();
+        if (!name) { this.flash('Please enter a board name', true); return; }
+        let folders = this.state.folders; let fid = n.folder;
+        if (fid === '__new') {
+          const fname = n.newFolder.trim(); if (!fname) { this.flash('Please enter a folder name', true); return; }
+          fid = 'f' + Date.now(); folders = [...folders, { id: fid, name: fname, boards: [] }];
+        }
+        const f = folders.find((x) => x.id === fid);
+        if (f.boards.indexOf(name) >= 0) { this.flash('A board with this name already exists in the folder', true); return; }
+        folders = folders.map((x) => (x.id === fid ? { ...x, boards: [...x.boards, name], tpl: { ...(x.tpl || {}), [name]: n.tpl } } : x));
+        this.setState({ folders, nb: null, board: fid + '/' + name, view: n.tpl === 'request' ? 'req' : 'list', fclosed: { ...this.state.fclosed, [fid]: false } });
+        this.flash('Board created: ' + f.name + ' / ' + name);
+      },
+      isHome: s.view === 'home', notHome: s.view !== 'home', homeTabs, recents, folderCards,
+      homeRecents: s.homeTab === 'recents', homeBoards: s.homeTab === 'boards', homeOther: s.homeTab === 'members' || s.homeTab === 'perm',
+      boardCount: FOLDERS.reduce((a, f) => a + f.boards.length, 0), openCount: s.items.filter((x) => x.st !== 'Done').length, overdueCount: s.items.filter((x) => x.st !== 'Done' && pri(x)[0] === 'Overdue').length,
+      tree, totalCount: s.items.length, allBoards: () => this.setState({ board: 'all' }), allBg: s.board === 'all' ? '#F2FFF8' : 'transparent', allFg: s.board === 'all' ? '#007A39' : '#2C393E',
+      crumbFolder: folderName, crumbBoard: bParts ? bParts[1] : 'All boards', hasBoard: !!bParts,
+      wc: this.worldClock(), groupByLabel: vis.some((x) => x.grp) ? 'Board groups' : 'Due month', viewTabs, isTasks, navItems, isBoard: s.view === 'board', isList: s.view === 'list', cols, groups, bell, hasBell: bell > 0,
+      setSpace: (e) => this.setState({ space: e.target.value }),
+      menuOpen: s.popId != null, closeMenu: () => this.setState({ popId: null }),
+      drawer: !!cur, d, closeDrawer: () => this.setState({ openId: null }),
+      draft: s.draft, setDraft: (e) => this.setState({ draft: e.target.value }), asCheck: s.asCheck, toggleAsCheck: () => this.setState({ asCheck: !s.asCheck }),
+      submit: () => {
+        const v = s.draft.trim(); if (!v || !cur) return;
+        if (s.asCheck) { const lines = v.split('\n').map((l) => l.trim()).filter(Boolean); this.upd(cur.id, (y) => ({ ...y, check: [...y.check, ...lines.map((t) => ({ tag: 'New', t, done: false }))], comments: [{ a: 'Nikki Wang', t: 'Just now', txt: 'Added ' + lines.length + ' change requests' }, ...y.comments] })); }
+        else this.upd(cur.id, (y) => ({ ...y, comments: [{ a: 'Nikki Wang', t: 'Just now', txt: v }, ...y.comments] }));
+        this.setState({ draft: '' });
+      },
+      create: !!s.cf, cf, cfSet, cfTypes, cfTpl, cfLangs, cfAppr, cfAttachOpts, cfBoards, tools, cfAuto, cfShowAuto: cf.type === 'Content' && !(cf.name || '').trim(),
+      cfUseAuto: () => this.setState({ cf: { ...this.state.cf, name: cfAuto } }),
+      cfGuide: cfT.guide, cfNamePh: cfT.ph, cfTypeName: cf.type || 'Content', cfCount: descLen + ' chars', cfCountFg: descLen ? '#4D5A62' : '#B23A3A', cfErr: s.cfErr || '',
+      cfPri: { t: cfPriR[0], bg: cfPriR[1], bd: cfPriR[2], fg: cfPriR[3] },
+      cfBoardLabel: (cfBoards.find((o) => o.v === cf.board) || {}).l || '',
+      openCreate: () => this.setState({ cfErr: '', cf: { type: 'Content', name: '', desc: '', board: s.board !== 'all' ? s.board : 'latam/Email Marketing · PT', related: 'Panorama Semanal', channel: 'Email', regulator: 'FSC-BR', bline: 'CFD', langs: ['PT'], attach: 'No', owner: 'Vinicius Marcelino Torres', approvers: ['Stephanie Marin'], start: '2026-12-10', due: '2026-12-24', post: '2026-12-28', labels: '', f: {} } }),
+      closeCreate: () => this.setState({ cf: null }),
+      doCreate: () => {
+        const c = this.state.cf;
+        if (!c.name.trim()) { this.setState({ cfErr: 'Please enter a task name' }); return; }
+        if (!c.desc.trim()) { this.setState({ cfErr: 'Description is required' }); return; }
+        if (!(c.langs || []).length) { this.setState({ cfErr: 'Select at least one language version' }); return; }
+        if (!c.due) { this.setState({ cfErr: 'Please choose a due date' }); return; }
+        const tplDef = CF_TYPES[c.type].tpl;
+        const extra = [{ k: 'Channel', v: c.channel }, { k: 'Regulator', v: c.regulator }, { k: 'Business line', v: c.bline }, { k: 'Language versions', v: c.langs.join(' · ') }, { k: 'Attachments included', v: c.attach }]
+          .concat(tplDef.filter((x) => (c.f || {})[x[0]]).map((x) => ({ k: x[1], v: c.f[x[0]] })))
+          .concat(c.labels ? [{ k: 'Labels', v: c.labels }] : []).concat([{ k: 'Reporter', v: 'Nikki Wang' }, { k: 'Start date', v: c.start || '—' }]);
+        const subs = c.type === 'Request' && (c.f || {}).deliverables ? c.f.deliverables.split(',').map((x) => x.trim()).filter(Boolean) : [];
+        const g = c.due < '2026-12-01' ? 'nov' : 'dec';
+        const n = { id: this.state.nextId, g, sp: c.board.split('/')[0], bd: c.board, type: c.type, name: c.name.trim(), related: c.related === '— None —' ? c.board.split('/')[1] : c.related, owner: c.owner, approver: (c.approvers || []).join(', ') || '—', st: 'Todo', due: c.due, post: c.post || '—', link: '', desc: c.desc.trim(), extra,
+          check: subs.map((x) => ({ tag: 'Subitem', t: x, done: false })), comments: [], timeline: [{ t: '2026-12-09', txt: 'Created By Nikki Wang · Owner ' + c.owner }] };
+        this.setState({ items: [...this.state.items, n], nextId: this.state.nextId + 1, cf: null, board: c.board, view: s.view === 'home' || s.view === 'req' ? 'list' : s.view, openId: n.id });
+        this.flash('Task created · notified ' + c.owner);
+      },
+      hasToast: !!s.toast, toast: s.toast, toastC: s.toastBad ? '#D85050' : '#00B955', toastI: s.toastBad ? '!' : '✓'
+    };
+  }
+}
+__mount(Component);
+</script>
+</body>
+</html>
